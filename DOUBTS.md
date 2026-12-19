@@ -1,8 +1,9 @@
 # Research Doubts and Open Questions
 
 This document records the current research assessment,
-known limitations, unresolved questions, and safeguards
-against overclaiming for this theory.
+known limitations, and unresolved questions for this theory.
+Standing rules against overclaiming are recorded in
+[DECISIONS.md](./DECISIONS.md).
 
 For the three research criteria, doubt classifications,
 status definitions, and procedures, see the
@@ -112,73 +113,10 @@ whether its assumptions are satisfied.
 These questions concern the connection
 between a formal theorem and the scientific claim made about it.
 A theorem may be correct while its informal interpretation is too strong.
-Some of these doubts are addressed by permanent documentation
-rules rather than additional proofs.
+Concerns addressed by permanent documentation rules
+rather than additional proofs are recorded as standing rules in
+[DECISIONS.md](./DECISIONS.md).
 
-### UC-001. (STANDING RULES) Property Differences, Capability Differences, and Claim Resolution
-
-#### Research criterion
-
-Scientific Adequacy
-
-#### Concern
-
-A reader might read a structural-property difference as a difference in assurability, or in claim resolution.
-
-#### Current Knowledge
-
-None of the four dimension-specific constructions establishes a difference in `AssurabilityModel.profile` or in claim resolution.
-`notEquivalent` remains a caller-supplied obligation in each.
-A traceability-profile difference does not establish that the attributed origin, actor, event, or relationship is authentic.
-A reconstructability-profile difference does not establish that the underlying records are authentic, complete, unaltered, or sufficient.
-
-#### Standing Rules
-
-1. Treat structural-property difference, capability-profile non-equivalence, and claim resolution as separate obligations.
-2. Do not read traceability or reconstructability differences as establishing authenticity or integrity.
-
-### UC-002. (STANDING RULES) Generic Separating Construction
-
-#### Research criterion
-
-Scientific Adequacy
-
-#### Concern
-
-The generic `SeparatingConstruction` permits any caller-supplied difference relation.
-
-#### Current Knowledge
-
-Its unrestricted use does not establish that a difference belongs to the declared structural dimension.
-The dimension-specific constructions prove they can only witness their own dimension.
-
-See [DECISIONS.md](DECISIONS.md#dimension-specific-separating-constructions).
-
-#### Standing Rules
-
-1. Use a dimension-specific construction when attributing a difference to a dimension.
-
-### UC-003. (STANDING RULES) Examples and Experiments
-
-#### Research criterion
-
-Scientific Adequacy
-
-#### Concern
-
-A reader might read the examples as ranking architectures, or experiment results as theorems.
-
-#### Current Knowledge
-
-The examples do not establish a general ranking of architectures.
-The Python experiments are not part of the Lean theory.
-A result that survives there is a candidate for formalization, not a proof.
-
-See [DECISIONS.md](DECISIONS.md#examples).
-
-#### Standing Rules
-
-1. Do not cite the examples as ranking architectures.
-2. Treat experiment results as candidates for formalization.
+**None currently identified.**
 
 <!-- markdownlint-enable MD024 -->

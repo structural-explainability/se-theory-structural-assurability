@@ -69,3 +69,83 @@ They demonstrate that different assurance contexts can yield:
 - claim-resolution failure through observational indistinguishability
 
 The examples do not establish a general ranking of architectures.
+
+---
+
+<!-- markdownlint-disable MD024 -->
+
+## Standing Rules
+
+Standing rules are continuing safeguards against misinterpretation
+or overclaiming.
+They are addressed by documentation practice rather than by additional proofs.
+Unresolved scientific questions and potential weaknesses
+are recorded in [DOUBTS.md](./DOUBTS.md).
+
+### SR-001. Property Differences, Capability Differences, and Claim Resolution
+
+#### Research criterion
+
+Scientific Adequacy
+
+#### Context
+
+A reader might read a structural-property difference as a difference in assurability, or in claim resolution.
+
+#### Basis
+
+None of the four dimension-specific constructions establishes a difference in `AssurabilityModel.profile` or in claim resolution.
+`notEquivalent` remains a caller-supplied obligation in each.
+A traceability-profile difference does not establish that the attributed origin, actor, event, or relationship is authentic.
+A reconstructability-profile difference does not establish that the underlying records are authentic, complete, unaltered, or sufficient.
+
+#### Rules
+
+1. Treat structural-property difference, capability-profile non-equivalence, and claim resolution as separate obligations.
+2. Do not read traceability or reconstructability differences as establishing authenticity or integrity.
+
+### SR-002. Generic Separating Construction
+
+#### Research criterion
+
+Scientific Adequacy
+
+#### Context
+
+The generic `SeparatingConstruction` permits any caller-supplied difference relation.
+
+#### Basis
+
+Its unrestricted use does not establish that a difference belongs to the declared structural dimension.
+The dimension-specific constructions prove they can only witness their own dimension.
+
+See [DECISIONS.md](DECISIONS.md#dimension-specific-separating-constructions).
+
+#### Rules
+
+1. Use a dimension-specific construction when attributing a difference to a dimension.
+
+### SR-003. Examples and Experiments
+
+#### Research criterion
+
+Scientific Adequacy
+
+#### Context
+
+A reader might read the examples as ranking architectures, or experiment results as theorems.
+
+#### Basis
+
+The examples do not establish a general ranking of architectures.
+The Python experiments are not part of the Lean theory.
+A result that survives there is a candidate for formalization, not a proof.
+
+See [DECISIONS.md](DECISIONS.md#examples).
+
+#### Rules
+
+1. Do not cite the examples as ranking architectures.
+2. Treat experiment results as candidates for formalization.
+
+<!-- markdownlint-enable MD024 -->
