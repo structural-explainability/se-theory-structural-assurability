@@ -11,6 +11,28 @@ and this project adheres to **[Semantic Versioning](https://semver.org/spec/v2.0
 
 ## [Unreleased]
 
+### Added
+
+- **Refinery models** (`src/se_theory_structural_assurability/models/refinery/`):
+  the deployment-shift example as partial models, with unobserved case
+  correctness unknown and access to one case withheld; a retrospective reading
+  (labels already obtained) paired with a prospective one (a labeling being
+  planned). Checked by se-formal-model-kit-java 0.2.0 or later; needs Java 25
+  or later.
+  - **Theoretical finding:** a surface that does not resolve the claim
+    (`claimResolvedBy` fails) can still settle it at some observations; the
+    retrospective question needs an observation-relative notion the Lean
+    theory does not define. A world-space assumption can also change which
+    single observation resolves the claim (an argument, not a new Lean theorem).
+  - **Computational evidence:** 27 tasks pass, with expected outcomes written
+    before the first run; 24 of the first 25 matched, and one solution count
+    (2 predicted, 1 observed, because the generator counts symmetric witnesses
+    once) is recorded in the scenario. Every cited deployment-shift resolution
+    theorem is reproduced. Bounded evidence on three cases.
+  - **Consequence:** open questions for review on observation-relative
+    resolution, locating a failure, cumulative budgets, and the warrant of
+    world-space assumptions; no Lean definition changed.
+
 ### Changed
 
 - Standing rules moved from `DOUBTS.md` (Register 3, entries marked

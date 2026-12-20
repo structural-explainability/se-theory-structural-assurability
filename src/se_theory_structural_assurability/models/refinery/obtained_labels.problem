@@ -1,0 +1,46 @@
+% obtained_labels.problem
+%
+% Retrospective: an evaluation already carried out. What may the evaluator
+% conclude from the labels obtained?
+%
+% One world, w: the actual deployment, observed only in part.
+% The operator did not cooperate on case c2, so its label was not
+% accessible (EvidenceAccessModel.accessible); c0 and c1 were labeled,
+% which is the surface DeploymentShift.surfaceC true true false.
+% The label of c0 reads "correct". The reading of c1 is added per task,
+% so that both possible records are examined against one problem.
+% The correctness of c2 is unobserved structure: unknown.
+%
+% Every completion of this partial model is a world indistinguishable from w
+% under the surface (indistinguishable); two completions that disagree on the
+% claim form a ResolutionFailureWitness at the obtained observation.
+%
+% Lean (reference/*.toml and DeploymentShift):
+%   claimResolvedBy, indistinguishable, claimDisagreement,
+%   ResolutionFailureWitness,
+%   not_claimResolvedBy_of_indistinguishable_disagreement,
+%   DeploymentShift.surfaceC_partial_unresolved
+%
+% Paired with planned_labeling.problem.
+
+problem obtained_labels.
+import assurance.
+
+Case(c0). Case(c1). Case(c2).
+World(w).
+!exists(Case::new).
+!exists(World::new).
+
+% Evaluator conditions and budget.
+Accessible(c0). Accessible(c1). !Accessible(c2).
+Feasible(c0). Feasible(c1). Feasible(c2).
+
+% The surface that was used.
+Labeled(c0). Labeled(c1).
+
+% The evidence obtained.
+correct(w, c0).
+
+% Not yet read (per task), and not observable.
+?correct(w, c1).
+?correct(w, c2).

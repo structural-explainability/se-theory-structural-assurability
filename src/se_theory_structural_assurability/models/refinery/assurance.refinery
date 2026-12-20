@@ -1,0 +1,100 @@
+% assurance.refinery
+%
+% Shared Refinery module: claim resolution under a labeled-sample evidence
+% surface, following the deployment-shift example
+% (SE.StructuralAssurability.Layer90_Examples.DeploymentShift).
+% Imported by the problems in this folder (`import assurance.`).
+%
+% Lean definitions (reference/assurability-types.toml,
+% reference/assurability-predicates.toml):
+%   WorldSpace, Claim, ObservationModel, EvidenceAccessModel,
+%   ResourceModel, indistinguishable, claimDisagreement,
+%   admissiblyIndistinguishable, claimResolvedBy, ResolutionFailureWitness,
+%   accessExpansion
+%
+% Interpretation:
+%   Case                    a deployment case (a fixed finite population).
+%   World                   a possible world: which cases the classifier gets right.
+%   correct(w, c)           whether the classifier is correct on case c in world w.
+%   Holds(w)                the claim: at least two of the three cases are correct
+%                           (DeploymentShift.deployClaim).
+%   Accessible(c)           the label of c is accessible under the evaluator
+%                           conditions K (EvidenceAccessModel.accessible).
+%   Feasible(c)             the label of c is feasible under the budget B
+%                           (ResourceModel.feasible).
+%   Labeled(c)              the surface labels c: a labeled case reveals its
+%                           correctness exactly (DeploymentShift.surfaceC).
+%   Representative(x, y)    world-space restriction: x behaves like y
+%                           (DeploymentShift.StrataRepresentative).
+%   WeakRepresentative(x, y, z)
+%                           world-space restriction: x behaves like y or like z
+%                           (DeploymentShift.WeakRepresentative).
+%
+% Every World node in one model shares one observation: the error predicate
+% `distinguished` forbids two worlds that differ on a labeled case
+% (indistinguishable). Generated worlds are admissible: the representativeness
+% error predicates state the WorldSpace restriction when it is switched on.
+%
+% Claim truth is encoded twice, kept apart as in the sibling theory repos:
+% error predicates (checked in generation) and propagation rules (forward,
+% sound for three cases, where "not two correct" is "two incorrect").
+%
+% Lean source is authoritative. These encodings are written from the Lean
+% definitions; a misreading shared with them would not show up here.
+% Refinery results are bounded evidence, not proof.
+
+module assurance.
+
+class Case.
+class World.
+
+pred correct(World w, Case c).
+pred Holds(World w).
+pred Accessible(Case c).
+pred Feasible(Case c).
+pred Labeled(Case c).
+pred Representative(Case x, Case y).
+pred WeakRepresentative(Case x, Case y, Case z).
+
+% Labels, and world-space restrictions, are absent unless a problem says otherwise.
+default !Labeled(*).
+default !Representative(*, *).
+default !WeakRepresentative(*, *, *).
+
+% === Claim: at least two of the cases are correct ===
+
+pred twoCorrect(World w) <->
+    Case(x), Case(y), correct(w, x), correct(w, y), !equals(x, y).
+pred twoIncorrect(World w) <->
+    Case(x), Case(y), !correct(w, x), !correct(w, y), !equals(x, y).
+
+error holdsWithoutTwo(World w) <-> Holds(w), !twoCorrect(w).
+error twoWithoutHolds(World w) <-> twoCorrect(w), !Holds(w).
+
+propagation rule holdsFromTwo(World w) <-> must twoCorrect(w) ==> Holds(w).
+propagation rule failsFromTwoIncorrect(World w) <-> must twoIncorrect(w) ==> !Holds(w).
+
+% === Obtainable evidence: accessible and feasible (obtainableEvidence) ===
+
+error labeledInaccessible(Case c) <-> Labeled(c), !Accessible(c).
+error labeledInfeasible(Case c) <-> Labeled(c), !Feasible(c).
+
+propagation rule labelNeedsAccess(Case c) <-> must !Accessible(c) ==> !Labeled(c).
+propagation rule labelNeedsBudget(Case c) <-> must !Feasible(c) ==> !Labeled(c).
+
+% === One observation: worlds in a model are indistinguishable ===
+
+error distinguished(World u, World v, Case c) <->
+    Labeled(c), correct(u, c), !correct(v, c).
+
+% === World-space restrictions (WorldSpace.admissible) ===
+
+error notRepresentative(World w, Case x, Case y) <->
+    Representative(x, y), correct(w, x), !correct(w, y).
+error notRepresentativeConverse(World w, Case x, Case y) <->
+    Representative(x, y), !correct(w, x), correct(w, y).
+
+error notWeakRepresentative(World w, Case x, Case y, Case z) <->
+    WeakRepresentative(x, y, z), correct(w, x), !correct(w, y), !correct(w, z).
+error notWeakRepresentativeConverse(World w, Case x, Case y, Case z) <->
+    WeakRepresentative(x, y, z), !correct(w, x), correct(w, y), correct(w, z).

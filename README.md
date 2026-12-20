@@ -74,6 +74,17 @@ Successful compilation verifies formal declarations against their
 stated assumptions; it does not establish the scientific adequacy
 of those assumptions or interpretations.
 
+The Refinery models under `src/se_theory_structural_assurability/models/refinery/`
+are checks on partial models, not definitions.
+They take the deployment-shift example and treat unobserved structure as unknown,
+asking what an evaluator can establish from labels already obtained
+and which planned labeling would resolve the claim.
+Run them with
+[se-formal-model-kit-java](https://github.com/structural-explainability/se-formal-model-kit-java)
+0.2.0 or later (`java -jar se-formal-model-kit-java.jar check`);
+they need Java 25 or later.
+Results are bounded evidence, not proof.
+
 ## Repository Organization
 
 ```text

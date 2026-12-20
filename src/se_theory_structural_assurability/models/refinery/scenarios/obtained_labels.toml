@@ -1,0 +1,113 @@
+schema = "se-refinery-scenario-1"
+id = "structural-assurability-obtained-labels-retrospective"
+question = "Retrospective: with c0 and c1 labeled and c2 inaccessible, what can the evaluator establish about the claim (at least two of three cases correct) from the labels obtained, and which further observation would separate the worlds that remain?"
+lean = [
+  "claimResolvedBy",
+  "indistinguishable",
+  "claimDisagreement",
+  "ResolutionFailureWitness",
+  "not_claimResolvedBy_of_indistinguishable_disagreement",
+  "SE.StructuralAssurability.DeploymentShift.surfaceC_partial_unresolved",
+]
+problem = "../obtained_labels.problem"
+limitations = "Closed population of three cases and one partially observed world; the offline-metric and drift fields of the Lean example are omitted because surface C does not observe them. Completions are the worlds indistinguishable from the actual one at the obtained observation, so the judgments here are pointwise (at one observation), whereas Lean's claimResolvedBy quantifies over every observation. Generation results are the generator's report for this population, not proofs."
+
+[[task]]
+label = "evidence"
+kind = "propagate"
+expected = "consistent"
+note = "Prediction: one correct label decides nothing; the inaccessible case cannot be labeled."
+
+[task.values]
+"Holds(w)" = "unknown"
+"correct(w, c2)" = "unknown"
+"Labeled(c2)" = "false"
+
+[[task]]
+label = "realizable"
+kind = "generate"
+requires = "evidence"
+expected = "success"
+
+[[task]]
+label = "worlds-at-evidence"
+kind = "generate"
+requires = "realizable"
+solutions = 10
+solution_count = 4
+expected = "success"
+note = "Predicted by counting: c1 and c2 each free; the claim is fixed by the error predicates."
+
+[[task]]
+label = "c1-correct"
+kind = "propagate"
+statements = ["correct(w, c1)."]
+expected = "consistent"
+note = "Prediction: two correct labels decide the claim by propagation, though c2 is still unobserved. Incomplete evidence can decide."
+
+[task.values]
+"Holds(w)" = "true"
+"correct(w, c2)" = "unknown"
+
+[[task]]
+label = "c1-correct-fails"
+kind = "generate"
+requires = "realizable"
+statements = ["correct(w, c1).", "!Holds(w)."]
+expected = "unsatisfiable"
+note = "No world indistinguishable at this observation fails the claim: the claim is established here, although surfaceC_partial_unresolved says the surface does not resolve it."
+
+[[task]]
+label = "c1-incorrect"
+kind = "propagate"
+statements = ["!correct(w, c1)."]
+expected = "consistent"
+note = "Prediction: one correct and one incorrect label leave the claim unknown. Unknown alone is not Undetermined; the next two tasks supply the witnesses."
+
+[task.values]
+"Holds(w)" = "unknown"
+"correct(w, c2)" = "unknown"
+
+[[task]]
+label = "c1-incorrect-holds"
+kind = "generate"
+requires = "realizable"
+statements = ["!correct(w, c1).", "Holds(w)."]
+expected = "success"
+
+[[task]]
+label = "c1-incorrect-fails"
+kind = "generate"
+requires = "realizable"
+statements = ["!correct(w, c1).", "!Holds(w)."]
+expected = "success"
+note = "With c1-incorrect-holds: Undetermined at this observation. The two completions form a ResolutionFailureWitness (not_claimResolvedBy_of_indistinguishable_disagreement)."
+
+[[task]]
+label = "c1-incorrect-worlds"
+kind = "generate"
+requires = "c1-incorrect-holds"
+statements = ["!correct(w, c1)."]
+solutions = 10
+solution_count = 2
+expected = "success"
+note = "Predicted: exactly the two values of c2, one on each side of the claim."
+
+[[task]]
+label = "c2-read-correct"
+kind = "propagate"
+statements = ["!correct(w, c1).", "correct(w, c2)."]
+expected = "consistent"
+note = "The separating observation: reading c2 decides the claim. It is the only unobserved case, and access to it is what was withheld."
+
+[task.values]
+"Holds(w)" = "true"
+
+[[task]]
+label = "c2-read-incorrect"
+kind = "propagate"
+statements = ["!correct(w, c1).", "!correct(w, c2)."]
+expected = "consistent"
+
+[task.values]
+"Holds(w)" = "false"

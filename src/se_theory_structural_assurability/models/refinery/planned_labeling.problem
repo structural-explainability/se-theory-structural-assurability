@@ -1,0 +1,48 @@
+% planned_labeling.problem
+%
+% Prospective: an evaluation being planned. Which labeling plans could
+% resolve the claim, under which access condition and which world-space
+% assumption?
+%
+% Two worlds, u and v, with the claim holding in u and failing in v.
+% Every generated model is therefore a ResolutionFailureWitness for the
+% plan it contains: u and v are admissible, indistinguishable under the
+% labeled cases (the error predicate `distinguished`), and disagree on the
+% claim (claimDisagreement). A plan resolves the claim (claimResolvedBy)
+% exactly when no such pair exists, that is, when generation with the plan
+% fixed is unsatisfiable. With three cases there are eight worlds, so two
+% World nodes reach every pair.
+%
+% Which cases are labeled is open. Cases c0 and c1 are accessible;
+% access to c2 depends on cooperation the evaluator has requested but not
+% received (accessExpansion), so Accessible(c2) is unknown.
+%
+% Lean (reference/*.toml and DeploymentShift):
+%   claimResolvedBy, admissiblyIndistinguishable, claimDisagreement,
+%   ResolutionFailureWitness, WorldSpace, accessExpansion,
+%   obtainableEvidence_mono_of_accessExpansion,
+%   DeploymentShift.surfaceC_partial_unresolved,
+%   DeploymentShift.surfaceC_full_coverage_resolved,
+%   DeploymentShift.surfaceC_partial_resolved_representative,
+%   DeploymentShift.surfaceC_partial_unresolved_weak_representative
+%
+% Paired with obtained_labels.problem.
+
+problem planned_labeling.
+import assurance.
+
+Case(c0). Case(c1). Case(c2).
+World(u). World(v).
+!exists(Case::new).
+!exists(World::new).
+
+% Evaluator conditions and budget.
+Accessible(c0). Accessible(c1). ?Accessible(c2).
+Feasible(c0). Feasible(c1). Feasible(c2).
+
+% The plan is open.
+?Labeled(c0). ?Labeled(c1). ?Labeled(c2).
+
+% The witness sought: the claim holds in u and fails in v.
+Holds(u).
+!Holds(v).

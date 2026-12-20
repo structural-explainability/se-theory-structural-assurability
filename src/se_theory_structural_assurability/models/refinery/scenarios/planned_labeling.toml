@@ -1,0 +1,155 @@
+schema = "se-refinery-scenario-1"
+id = "structural-assurability-planned-labeling-prospective"
+question = "Prospective: which labeling plans resolve the claim (at least two of three cases correct) over all admissible worlds, depending on whether access to c2 is granted and on which world-space assumption is made, and where does any resolution failure lie?"
+lean = [
+  "claimResolvedBy",
+  "admissiblyIndistinguishable",
+  "claimDisagreement",
+  "ResolutionFailureWitness",
+  "WorldSpace",
+  "accessExpansion",
+  "obtainableEvidence_mono_of_accessExpansion",
+  "SE.StructuralAssurability.DeploymentShift.surfaceC_partial_unresolved",
+  "SE.StructuralAssurability.DeploymentShift.surfaceC_full_coverage_resolved",
+  "SE.StructuralAssurability.DeploymentShift.surfaceC_partial_resolved_representative",
+  "SE.StructuralAssurability.DeploymentShift.surfaceC_partial_unresolved_weak_representative",
+]
+problem = "../planned_labeling.problem"
+limitations = "Closed population of three cases; two World nodes with the claim fixed true in u and false in v, so a generated model is a resolution-failure witness and unsatisfiable means the plan resolves the claim over the eight worlds (within the generator's scope, not a proof). Generation searches for failing plans; a resolving plan is shown only plan by plan. Access is per case, as in Lean's EvidenceAccessModel; a cumulative budget is not represented."
+
+[[task]]
+label = "plan-space"
+kind = "propagate"
+expected = "consistent"
+note = "Prediction: with the plan and access open, propagation decides no label and no case value; the claim's truth in u and v does not propagate back to cases."
+
+[task.values]
+"Labeled(c0)" = "unknown"
+"Labeled(c2)" = "unknown"
+"Accessible(c2)" = "unknown"
+"correct(u, c0)" = "unknown"
+
+[[task]]
+label = "some-plan-fails"
+kind = "generate"
+requires = "plan-space"
+expected = "success"
+note = "Some plan fails, for example labeling nothing."
+
+[[task]]
+label = "denied-no-label"
+kind = "propagate"
+statements = ["!Accessible(c2)."]
+expected = "consistent"
+
+[task.values]
+"Labeled(c2)" = "false"
+"Labeled(c0)" = "unknown"
+
+[[task]]
+label = "denied-full-plan"
+kind = "generate"
+requires = "some-plan-fails"
+statements = ["!Accessible(c2).", "Labeled(c0).", "Labeled(c1)."]
+expected = "success"
+note = "surfaceC_partial_unresolved: with access denied, the best obtainable plan still has a failure witness."
+
+[[task]]
+label = "denied-full-plan-witnesses"
+kind = "generate"
+requires = "denied-full-plan"
+statements = ["!Accessible(c2).", "Labeled(c0).", "Labeled(c1)."]
+solutions = 10
+solution_count = 1
+expected = "success"
+note = "MISMATCH RECORDED: predicted 2 before the first run, observed 1. Counting by hand gives two witnesses (u and v share c0 and c1, which differ from each other; c2 is correct in u and incorrect in v). They differ only by exchanging c0 and c1, which play symmetric roles here, and the generator reports models with anonymous nodes, so it counts them once. The next two tasks, added after the first run and predicted before their own run, show each witness separately."
+
+[[task]]
+label = "denied-witness-c0-correct"
+kind = "generate"
+requires = "denied-full-plan"
+statements = ["!Accessible(c2).", "Labeled(c0).", "Labeled(c1).", "correct(u, c0)."]
+expected = "success"
+note = "Added after the first run: the witness with c0 correct and c1 incorrect."
+
+[[task]]
+label = "denied-witness-c0-incorrect"
+kind = "generate"
+requires = "denied-full-plan"
+statements = ["!Accessible(c2).", "Labeled(c0).", "Labeled(c1).", "!correct(u, c0)."]
+expected = "success"
+note = "Added after the first run: the mirror witness with c0 incorrect and c1 correct."
+
+[[task]]
+label = "denied-failure-not-located"
+kind = "propagate"
+statements = ["!Accessible(c2).", "Labeled(c0).", "Labeled(c1)."]
+expected = "consistent"
+note = "Prediction: propagation does not locate the failure on c2; indistinguishability is an error predicate, checked and not propagated."
+
+[task.values]
+"correct(u, c2)" = "unknown"
+"correct(v, c2)" = "unknown"
+
+[[task]]
+label = "denied-witness-agrees-correct"
+kind = "generate"
+requires = "denied-full-plan"
+statements = ["!Accessible(c2).", "Labeled(c0).", "Labeled(c1).", "correct(u, c2).", "correct(v, c2)."]
+expected = "unsatisfiable"
+
+[[task]]
+label = "denied-witness-agrees-incorrect"
+kind = "generate"
+requires = "denied-full-plan"
+statements = ["!Accessible(c2).", "Labeled(c0).", "Labeled(c1).", "!correct(u, c2).", "!correct(v, c2)."]
+expected = "unsatisfiable"
+note = "With denied-witness-agrees-correct: every failure witness differs on c2, so c2 is the observation that would separate them, and it is the inaccessible one."
+
+[[task]]
+label = "granted-full-plan"
+kind = "generate"
+requires = "plan-space"
+statements = ["Accessible(c2).", "Labeled(c0).", "Labeled(c1).", "Labeled(c2)."]
+expected = "unsatisfiable"
+note = "surfaceC_full_coverage_resolved: once cooperation grants access to c2 (accessExpansion), labeling every case resolves the claim."
+
+[[task]]
+label = "granted-two-labels"
+kind = "generate"
+requires = "some-plan-fails"
+statements = ["Accessible(c2).", "Labeled(c0).", "!Labeled(c1).", "Labeled(c2)."]
+expected = "success"
+note = "Access to c2 alone does not suffice; whichever case is left unlabeled carries a failure witness over unrestricted worlds."
+
+[[task]]
+label = "denied-representative"
+kind = "generate"
+requires = "plan-space"
+statements = ["!Accessible(c2).", "Labeled(c0).", "Labeled(c1).", "Representative(c2, c0)."]
+expected = "unsatisfiable"
+note = "surfaceC_partial_resolved_representative: assuming c2 behaves like c0 restricts the world space enough for the obtainable plan to resolve the claim."
+
+[[task]]
+label = "denied-weak-representative"
+kind = "generate"
+requires = "some-plan-fails"
+statements = ["!Accessible(c2).", "Labeled(c0).", "Labeled(c1).", "WeakRepresentative(c2, c0, c1)."]
+expected = "success"
+note = "surfaceC_partial_unresolved_weak_representative: c2 behaving like c0 or like c1 is not enough."
+
+[[task]]
+label = "representative-c0-only"
+kind = "generate"
+requires = "plan-space"
+statements = ["!Accessible(c2).", "Labeled(c0).", "!Labeled(c1).", "Representative(c2, c0)."]
+expected = "unsatisfiable"
+note = "Prediction beyond the Lean example: under the assumption the claim reduces to c0 being correct, so the single label of c0 resolves it and c1's label is not needed."
+
+[[task]]
+label = "representative-c1-only"
+kind = "generate"
+requires = "some-plan-fails"
+statements = ["!Accessible(c2).", "!Labeled(c0).", "Labeled(c1).", "Representative(c2, c0)."]
+expected = "success"
+note = "With representative-c0-only: the assumption changes which observation matters."
