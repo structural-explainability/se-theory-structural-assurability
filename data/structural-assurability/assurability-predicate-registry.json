@@ -21,6 +21,13 @@
       "description": "Whether two admissible worlds are observationally indistinguishable under the selected observation model."
     },
     {
+      "id": "agreeAt",
+      "name": "Agreement at an observation",
+      "lean_symbol": "SE.StructuralAssurability.agreeAt",
+      "source_module": "SE.StructuralAssurability.Layer30_Core.Settlement",
+      "description": "Whether all admissible worlds producing the observation agree on the claim; holds vacuously when no admissible world produces it."
+    },
+    {
       "id": "assurabilityEquivalent",
       "name": "Structural Assurability equivalence",
       "lean_symbol": "SE.StructuralAssurability.assurabilityEquivalent",
@@ -70,6 +77,20 @@
       "description": "Whether observationally indistinguishable admissible worlds necessarily agree on the claim."
     },
     {
+      "id": "decidedFalseAt",
+      "name": "Claim decided false at an observation",
+      "lean_symbol": "SE.StructuralAssurability.decidedFalseAt",
+      "source_module": "SE.StructuralAssurability.Layer30_Core.Settlement",
+      "description": "Whether the observation is realizable and the claim fails in every admissible world producing it."
+    },
+    {
+      "id": "decidedTrueAt",
+      "name": "Claim decided true at an observation",
+      "lean_symbol": "SE.StructuralAssurability.decidedTrueAt",
+      "source_module": "SE.StructuralAssurability.Layer30_Core.Settlement",
+      "description": "Whether the observation is realizable and the claim holds in every admissible world producing it."
+    },
+    {
       "id": "evidenceCapabilityEquivalent",
       "name": "Evidence-capability equivalence",
       "lean_symbol": "SE.StructuralAssurability.evidenceCapabilityEquivalent",
@@ -98,6 +119,13 @@
       "description": "Whether an evidence set satisfies the selected sufficiency standard for a claim."
     },
     {
+      "id": "realizable",
+      "name": "Realizable observation",
+      "lean_symbol": "SE.StructuralAssurability.realizable",
+      "source_module": "SE.StructuralAssurability.Layer30_Core.Settlement",
+      "description": "Whether some admissible world produces the observation."
+    },
+    {
       "id": "resourceExpansion",
       "name": "Resource expansion",
       "lean_symbol": "SE.StructuralAssurability.resourceExpansion",
@@ -105,11 +133,25 @@
       "description": "Whether evidence feasible under one resource budget remains feasible under another."
     },
     {
+      "id": "settledAt",
+      "name": "Claim settled at an observation",
+      "lean_symbol": "SE.StructuralAssurability.settledAt",
+      "source_module": "SE.StructuralAssurability.Layer30_Core.Settlement",
+      "description": "Whether the observation is realizable and every admissible world producing it agrees on the claim."
+    },
+    {
       "id": "strictlyMoreAssurable",
       "name": "Strictly more assurable",
       "lean_symbol": "SE.StructuralAssurability.strictlyMoreAssurable",
       "source_module": "SE.StructuralAssurability.Layer40_Order.Dominance",
       "description": "Whether one system is at least as assurable as another while the reverse comparison does not hold."
+    },
+    {
+      "id": "undeterminedAt",
+      "name": "Claim undetermined at an observation",
+      "lean_symbol": "SE.StructuralAssurability.undeterminedAt",
+      "source_module": "SE.StructuralAssurability.Layer30_Core.Settlement",
+      "description": "Whether some admissible world producing the observation satisfies the claim and some does not."
     }
   ]
 }

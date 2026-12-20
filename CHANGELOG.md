@@ -13,6 +13,43 @@ and this project adheres to **[Semantic Versioning](https://semver.org/spec/v2.0
 
 ### Added
 
+- **Settlement at an observation** (`SE.StructuralAssurability.Layer30_Core.Settlement`):
+  `agreeAt`, `realizable`, `settledAt`, `decidedTrueAt`, `decidedFalseAt`, and
+  `undeterminedAt`, separating agreement (vacuous at an observation no admissible
+  world produces) from realizability. `claimResolvedBy` is shown to be agreement at
+  every observation, settlement at every realizable observation, and settlement at
+  whatever observation an admissible world produces; it holds vacuously, with nothing
+  settled, when no world is admissible. Agreement fails exactly where a
+  resolution-failure witness sits; at a realizable observation exactly one of decided
+  true, decided false, or undetermined applies. Under `ResolutionTransfer`, abstract
+  agreement and settlement at the image of a concrete observation transfer, and
+  concrete realizability gives abstract realizability; explicit counterexamples show
+  neither converse holds. Existing definitions are unchanged. Tests in
+  `SETest.StructuralAssurability.Layer30_Core.Settlement`, including a derivation of
+  `claimResolvedBy_transfer` from the new results.
+- **Deployment settlement example** (`SE.StructuralAssurability.Layer90_Examples.DeploymentSettlement`):
+  the partial labeling surface settles the claim at (correct, correct) without
+  resolving it, leaves it undetermined at (correct, incorrect), and agrees vacuously
+  at a reading it never produces. Under one world-space assumption the reading
+  (correct, incorrect) is unrealizable, so the observation is incompatible with the
+  declared model (world space and surface together; attribution to the one assumption
+  needs the surface's observation conditions); under another it decides the claim
+  true while a world violating the assumption produces the same reading and fails
+  the claim. Beside each positive resolution result of the deployment-shift example,
+  `surfaceC_full_coverage_nonvacuous` and `surfaceC_partial_representative_nonvacuous`
+  state that an admissible world exists and the claim is settled at every realizable
+  observation.
+- **Precinct settlement example** (`SE.StructuralAssurability.Layer90_Examples.PrecinctSettlement`):
+  `surfaceB_resolved_honest_known_nonvacuous` and `surfaceC_resolved_trusted_check_nonvacuous`
+  state that each assumed world space has an admissible world, every observation of the
+  surface is realizable, and the claim is settled at each. `PrecinctVintage.lean` is unchanged.
+- **Refinery scenario `assumption_at_observation`**: 9 tasks on
+  `obtained_labels.problem`. One of the first 7 did not match its recorded prediction
+  (propagation reported `inconsistent` where `consistent` was predicted, because a
+  fully decided error predicate is reported during propagation); the mismatch is
+  recorded in the scenario, and two tasks added afterwards, predicted before their own
+  run, were observed as predicted. These are observations of Refinery 0.3.0 on this
+  encoding and these scenarios, not a general claim about propagation.
 - **Refinery models** (`src/se_theory_structural_assurability/models/refinery/`):
   the deployment-shift example as partial models, with unobserved case
   correctness unknown and access to one case withheld; a retrospective reading

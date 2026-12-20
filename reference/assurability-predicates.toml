@@ -145,3 +145,49 @@ name = "Assurance-relevant structural dimension"
 lean_symbol = "SE.StructuralAssurability.assuranceRelevantDimension"
 source_module = "SE.StructuralAssurability.Layer60_Theorems.SeparatingConstruction"
 description = "Whether a candidate structural dimension admits a separating construction producing non-equivalent Structural Assurability profiles."
+
+# ============================================================
+# === SETTLEMENT AT AN OBSERVATION ===
+# ============================================================
+
+[predicate.agreeAt]
+id = "agreeAt"
+name = "Agreement at an observation"
+lean_symbol = "SE.StructuralAssurability.agreeAt"
+source_module = "SE.StructuralAssurability.Layer30_Core.Settlement"
+description = "Whether all admissible worlds producing the observation agree on the claim; holds vacuously when no admissible world produces it."
+
+[predicate.realizable]
+id = "realizable"
+name = "Realizable observation"
+lean_symbol = "SE.StructuralAssurability.realizable"
+source_module = "SE.StructuralAssurability.Layer30_Core.Settlement"
+description = "Whether some admissible world produces the observation."
+
+[predicate.settledAt]
+id = "settledAt"
+name = "Claim settled at an observation"
+lean_symbol = "SE.StructuralAssurability.settledAt"
+source_module = "SE.StructuralAssurability.Layer30_Core.Settlement"
+description = "Whether the observation is realizable and every admissible world producing it agrees on the claim."
+
+[predicate.decidedTrueAt]
+id = "decidedTrueAt"
+name = "Claim decided true at an observation"
+lean_symbol = "SE.StructuralAssurability.decidedTrueAt"
+source_module = "SE.StructuralAssurability.Layer30_Core.Settlement"
+description = "Whether the observation is realizable and the claim holds in every admissible world producing it."
+
+[predicate.decidedFalseAt]
+id = "decidedFalseAt"
+name = "Claim decided false at an observation"
+lean_symbol = "SE.StructuralAssurability.decidedFalseAt"
+source_module = "SE.StructuralAssurability.Layer30_Core.Settlement"
+description = "Whether the observation is realizable and the claim fails in every admissible world producing it."
+
+[predicate.undeterminedAt]
+id = "undeterminedAt"
+name = "Claim undetermined at an observation"
+lean_symbol = "SE.StructuralAssurability.undeterminedAt"
+source_module = "SE.StructuralAssurability.Layer30_Core.Settlement"
+description = "Whether some admissible world producing the observation satisfies the claim and some does not."

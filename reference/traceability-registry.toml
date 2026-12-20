@@ -175,3 +175,238 @@ to = [
     "assurabilityIncomparable",
 ]
 relation = "depends_on"
+
+# ============================================================
+# === SETTLEMENT AT AN OBSERVATION ===
+# ============================================================
+
+[trace.agreeAt_of_not_realizable]
+id = "trace-agree-at-of-not-realizable"
+from = "agreeAt_of_not_realizable"
+to = [
+    "agreeAt",
+    "realizable",
+]
+relation = "depends_on"
+
+[trace.not_settledAt_of_not_realizable]
+id = "trace-not-settled-at-of-not-realizable"
+from = "not_settledAt_of_not_realizable"
+to = [
+    "settledAt",
+    "realizable",
+]
+relation = "depends_on"
+
+[trace.realizable_observe]
+id = "trace-realizable-observe"
+from = "realizable_observe"
+to = [
+    "realizable",
+]
+relation = "depends_on"
+
+[trace.not_admissible_of_not_realizable_observe]
+id = "trace-not-admissible-of-not-realizable-observe"
+from = "not_admissible_of_not_realizable_observe"
+to = [
+    "realizable",
+]
+relation = "depends_on"
+
+[trace.claim_of_decidedTrueAt_observe]
+id = "trace-claim-of-decided-true-at-observe"
+from = "claim_of_decidedTrueAt_observe"
+to = [
+    "decidedTrueAt",
+]
+relation = "depends_on"
+
+[trace.not_claim_of_decidedFalseAt_observe]
+id = "trace-not-claim-of-decided-false-at-observe"
+from = "not_claim_of_decidedFalseAt_observe"
+to = [
+    "decidedFalseAt",
+]
+relation = "depends_on"
+
+[trace.claimResolvedBy_iff_forall_agreeAt]
+id = "trace-claim-resolved-by-iff-forall-agree-at"
+from = "claimResolvedBy_iff_forall_agreeAt"
+to = [
+    "claimResolvedBy",
+    "agreeAt",
+]
+relation = "depends_on"
+
+[trace.claimResolvedBy_iff_forall_realizable_settledAt]
+id = "trace-claim-resolved-by-iff-forall-realizable-settled-at"
+from = "claimResolvedBy_iff_forall_realizable_settledAt"
+to = [
+    "claimResolvedBy",
+    "settledAt",
+    "realizable",
+]
+relation = "depends_on"
+
+[trace.claimResolvedBy_iff_forall_settledAt_observe]
+id = "trace-claim-resolved-by-iff-forall-settled-at-observe"
+from = "claimResolvedBy_iff_forall_settledAt_observe"
+to = [
+    "claimResolvedBy",
+    "settledAt",
+]
+relation = "depends_on"
+
+[trace.claimResolvedBy_and_not_settledAt_of_forall_not_admissible]
+id = "trace-claim-resolved-by-and-not-settled-at-of-forall-not-admissible"
+from = "claimResolvedBy_and_not_settledAt_of_forall_not_admissible"
+to = [
+    "claimResolvedBy",
+    "settledAt",
+]
+relation = "depends_on"
+
+[trace.ResolutionFailureWitness_not_agreeAt]
+id = "trace-resolution-failure-witness-not-agree-at"
+from = "ResolutionFailureWitness_not_agreeAt"
+to = [
+    "ResolutionFailureWitness",
+    "agreeAt",
+]
+relation = "depends_on"
+
+[trace.agreeAt_iff_no_witness]
+id = "trace-agree-at-iff-no-witness"
+from = "agreeAt_iff_no_witness"
+to = [
+    "agreeAt",
+    "ResolutionFailureWitness",
+]
+relation = "depends_on"
+
+[trace.not_agreeAt_iff_undeterminedAt]
+id = "trace-not-agree-at-iff-undetermined-at"
+from = "not_agreeAt_iff_undeterminedAt"
+to = [
+    "agreeAt",
+    "undeterminedAt",
+]
+relation = "depends_on"
+
+[trace.undeterminedAt_realizable]
+id = "trace-undetermined-at-realizable"
+from = "undeterminedAt_realizable"
+to = [
+    "undeterminedAt",
+    "realizable",
+]
+relation = "depends_on"
+
+[trace.decidedTrueAt_settledAt]
+id = "trace-decided-true-at-settled-at"
+from = "decidedTrueAt_settledAt"
+to = [
+    "decidedTrueAt",
+    "settledAt",
+]
+relation = "depends_on"
+
+[trace.decidedFalseAt_settledAt]
+id = "trace-decided-false-at-settled-at"
+from = "decidedFalseAt_settledAt"
+to = [
+    "decidedFalseAt",
+    "settledAt",
+]
+relation = "depends_on"
+
+[trace.settledAt_iff_decided]
+id = "trace-settled-at-iff-decided"
+from = "settledAt_iff_decided"
+to = [
+    "settledAt",
+    "decidedTrueAt",
+    "decidedFalseAt",
+]
+relation = "depends_on"
+
+[trace.realizable_iff_decided_or_undetermined]
+id = "trace-realizable-iff-decided-or-undetermined"
+from = "realizable_iff_decided_or_undetermined"
+to = [
+    "realizable",
+    "decidedTrueAt",
+    "decidedFalseAt",
+    "undeterminedAt",
+]
+relation = "depends_on"
+
+[trace.not_decidedTrueAt_and_decidedFalseAt]
+id = "trace-not-decided-true-at-and-decided-false-at"
+from = "not_decidedTrueAt_and_decidedFalseAt"
+to = [
+    "decidedTrueAt",
+    "decidedFalseAt",
+]
+relation = "depends_on"
+
+[trace.not_decidedTrueAt_and_undeterminedAt]
+id = "trace-not-decided-true-at-and-undetermined-at"
+from = "not_decidedTrueAt_and_undeterminedAt"
+to = [
+    "decidedTrueAt",
+    "undeterminedAt",
+]
+relation = "depends_on"
+
+[trace.not_decidedFalseAt_and_undeterminedAt]
+id = "trace-not-decided-false-at-and-undetermined-at"
+from = "not_decidedFalseAt_and_undeterminedAt"
+to = [
+    "decidedFalseAt",
+    "undeterminedAt",
+]
+relation = "depends_on"
+
+[trace.ResolutionTransfer_agreeAt_of_abstract]
+id = "trace-resolution-transfer-agree-at-of-abstract"
+from = "ResolutionTransfer_agreeAt_of_abstract"
+to = [
+    "agreeAt",
+]
+relation = "depends_on"
+
+[trace.ResolutionTransfer_realizable_abstract]
+id = "trace-resolution-transfer-realizable-abstract"
+from = "ResolutionTransfer_realizable_abstract"
+to = [
+    "realizable",
+]
+relation = "depends_on"
+
+[trace.ResolutionTransfer_settledAt_of_abstract]
+id = "trace-resolution-transfer-settled-at-of-abstract"
+from = "ResolutionTransfer_settledAt_of_abstract"
+to = [
+    "settledAt",
+    "realizable",
+]
+relation = "depends_on"
+
+[trace.cex_settlement_agreement_converse]
+id = "trace-cex-settlement-agreement-converse"
+from = "cex_settlement_agreement_converse"
+to = [
+    "settledAt",
+    "undeterminedAt",
+]
+relation = "depends_on"
+
+[trace.cex_settlement_realizability_converse]
+id = "trace-cex-settlement-realizability-converse"
+from = "cex_settlement_realizability_converse"
+to = [
+    "realizable",
+]
+relation = "depends_on"

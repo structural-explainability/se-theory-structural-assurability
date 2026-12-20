@@ -6,6 +6,7 @@ Authors: Denise M. Case
 module -- shake: keep-all
 
 import SETest.StructuralAssurability.Layer30_Core.Smoke
+import SETest.StructuralAssurability.Layer30_Core.Settlement
 
 /-!
 # Layer 30 Core Tests

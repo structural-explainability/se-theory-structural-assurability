@@ -9,7 +9,9 @@ public import SE.StructuralAssurability.Layer90_Examples.Case1_UnauthorizedActio
 public import SE.StructuralAssurability.Layer90_Examples.Case2_OutputProperty
 public import SE.StructuralAssurability.Layer90_Examples.Case3_Incomparability
 public import SE.StructuralAssurability.Layer90_Examples.PrecinctVintage
+public import SE.StructuralAssurability.Layer90_Examples.PrecinctSettlement
 public import SE.StructuralAssurability.Layer90_Examples.DeploymentShift
+public import SE.StructuralAssurability.Layer90_Examples.DeploymentSettlement
 
 /-!
 # Layer 90: Examples
@@ -89,6 +91,33 @@ six-case deployment model with numeric offline accuracy and drift scores.
 
 The finite models establish exact-count claims, not statistical
 estimates of deployment accuracy.
+
+## Deployment Settlement
+
+`DeploymentSettlement` reads the partial labeling surface of the
+deployment-shift example at particular observations
+(`Layer30_Core.Settlement`).
+
+The surface does not resolve the claim, yet labels reading
+(correct, correct) decide it true: settlement at one observation does not
+imply resolution. Labels reading (correct, incorrect) leave it
+undetermined, with a witness on each side. A label on the unlabeled case
+is never produced; agreement there is vacuous and nothing is settled.
+
+Two world-space assumptions show different relations between evidence and
+assumption. If case 1 is assumed to behave like case 0, the reading
+(correct, incorrect) has no admissible world: the observation is incompatible
+with the declared model, the world space and the surface together.
+Attributing the incompatibility to that one assumption also requires the
+surface's observation conditions (exact labels on the labeled cases). If
+case 2 is assumed to behave like case 0, the same reading decides the claim
+true, while a world that violates the assumption produces that reading and
+fails the claim; the observation cannot reveal the violation.
+
+Beside each positive resolution result of the deployment-shift and
+precinct-vintage examples, `DeploymentSettlement` and `PrecinctSettlement`
+state that some admissible world exists and that the claim is settled at
+every realizable observation, so the existing results are not vacuous.
 
 ## Approximation and Witness Transfer
 

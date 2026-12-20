@@ -384,3 +384,215 @@ lean_symbol = "SE.StructuralAssurability.case3_architectures_incomparable_revers
 source_module = "SE.StructuralAssurability.Layer90_Examples.Case3_Incomparability"
 status = "proved"
 description = "The representative incomparability result also holds with the architecture order reversed."
+
+# ============================================================
+# === SETTLEMENT AT AN OBSERVATION ===
+# ============================================================
+
+[theorem.agreeAt_of_not_realizable]
+id = "agreeAt_of_not_realizable"
+name = "Vacuous agreement"
+lean_symbol = "SE.StructuralAssurability.agreeAt_of_not_realizable"
+source_module = "SE.StructuralAssurability.Layer30_Core.Settlement"
+status = "proved"
+description = "Agreement holds vacuously at an unrealizable observation."
+
+[theorem.not_settledAt_of_not_realizable]
+id = "not_settledAt_of_not_realizable"
+name = "No settlement without realizability"
+lean_symbol = "SE.StructuralAssurability.not_settledAt_of_not_realizable"
+source_module = "SE.StructuralAssurability.Layer30_Core.Settlement"
+status = "proved"
+description = "No claim is settled at an unrealizable observation."
+
+[theorem.realizable_observe]
+id = "realizable_observe"
+name = "Obtained observations are realizable"
+lean_symbol = "SE.StructuralAssurability.realizable_observe"
+source_module = "SE.StructuralAssurability.Layer30_Core.Settlement"
+status = "proved"
+description = "The observation an admissible world produces is realizable."
+
+[theorem.not_admissible_of_not_realizable_observe]
+id = "not_admissible_of_not_realizable_observe"
+name = "Unrealizable observation refutes admissibility"
+lean_symbol = "SE.StructuralAssurability.not_admissible_of_not_realizable_observe"
+source_module = "SE.StructuralAssurability.Layer30_Core.Settlement"
+status = "proved"
+description = "A world whose own observation is unrealizable is not admissible."
+
+[theorem.claim_of_decidedTrueAt_observe]
+id = "claim_of_decidedTrueAt_observe"
+name = "Decided true at the actual observation"
+lean_symbol = "SE.StructuralAssurability.claim_of_decidedTrueAt_observe"
+source_module = "SE.StructuralAssurability.Layer30_Core.Settlement"
+status = "proved"
+description = "A claim decided true at the observation an admissible world produces holds in that world."
+
+[theorem.not_claim_of_decidedFalseAt_observe]
+id = "not_claim_of_decidedFalseAt_observe"
+name = "Decided false at the actual observation"
+lean_symbol = "SE.StructuralAssurability.not_claim_of_decidedFalseAt_observe"
+source_module = "SE.StructuralAssurability.Layer30_Core.Settlement"
+status = "proved"
+description = "A claim decided false at the observation an admissible world produces fails in that world."
+
+[theorem.claimResolvedBy_iff_forall_agreeAt]
+id = "claimResolvedBy_iff_forall_agreeAt"
+name = "Resolution as agreement everywhere"
+lean_symbol = "SE.StructuralAssurability.claimResolvedBy_iff_forall_agreeAt"
+source_module = "SE.StructuralAssurability.Layer30_Core.Settlement"
+status = "proved"
+description = "A claim is resolved exactly when agreement holds at every observation, with no realizability hypothesis."
+
+[theorem.claimResolvedBy_iff_forall_realizable_settledAt]
+id = "claimResolvedBy_iff_forall_realizable_settledAt"
+name = "Resolution as settlement at realizable observations"
+lean_symbol = "SE.StructuralAssurability.claimResolvedBy_iff_forall_realizable_settledAt"
+source_module = "SE.StructuralAssurability.Layer30_Core.Settlement"
+status = "proved"
+description = "A claim is resolved exactly when it is settled at every realizable observation."
+
+[theorem.claimResolvedBy_iff_forall_settledAt_observe]
+id = "claimResolvedBy_iff_forall_settledAt_observe"
+name = "Resolution as settlement at every obtainable observation"
+lean_symbol = "SE.StructuralAssurability.claimResolvedBy_iff_forall_settledAt_observe"
+source_module = "SE.StructuralAssurability.Layer30_Core.Settlement"
+status = "proved"
+description = "A claim is resolved exactly when it is settled at the observation produced by every admissible world."
+
+[theorem.claimResolvedBy_and_not_settledAt_of_forall_not_admissible]
+id = "claimResolvedBy_and_not_settledAt_of_forall_not_admissible"
+name = "Vacuous resolution"
+lean_symbol = "SE.StructuralAssurability.claimResolvedBy_and_not_settledAt_of_forall_not_admissible"
+source_module = "SE.StructuralAssurability.Layer30_Core.Settlement"
+status = "proved"
+description = "With no admissible world, the claim is resolved vacuously and settled at no observation."
+
+[theorem.ResolutionFailureWitness_not_agreeAt]
+id = "ResolutionFailureWitness_not_agreeAt"
+name = "Witness defeats agreement"
+lean_symbol = "SE.StructuralAssurability.ResolutionFailureWitness.not_agreeAt"
+source_module = "SE.StructuralAssurability.Layer30_Core.Settlement"
+status = "proved"
+description = "A resolution-failure witness defeats agreement at its own observation."
+
+[theorem.agreeAt_iff_no_witness]
+id = "agreeAt_iff_no_witness"
+name = "Agreement as absence of witnesses"
+lean_symbol = "SE.StructuralAssurability.agreeAt_iff_no_witness"
+source_module = "SE.StructuralAssurability.Layer30_Core.Settlement"
+status = "proved"
+description = "Agreement at an observation holds exactly when no resolution-failure witness sits there."
+
+[theorem.not_agreeAt_iff_undeterminedAt]
+id = "not_agreeAt_iff_undeterminedAt"
+name = "Disagreement as undetermined"
+lean_symbol = "SE.StructuralAssurability.not_agreeAt_iff_undeterminedAt"
+source_module = "SE.StructuralAssurability.Layer30_Core.Settlement"
+status = "proved"
+description = "Agreement fails at an observation exactly when the claim is undetermined there."
+
+[theorem.undeterminedAt_realizable]
+id = "undeterminedAt_realizable"
+name = "Undetermined observations are realizable"
+lean_symbol = "SE.StructuralAssurability.undeterminedAt.realizable"
+source_module = "SE.StructuralAssurability.Layer30_Core.Settlement"
+status = "proved"
+description = "An observation at which the claim is undetermined is realizable."
+
+[theorem.decidedTrueAt_settledAt]
+id = "decidedTrueAt_settledAt"
+name = "Decided true is settled"
+lean_symbol = "SE.StructuralAssurability.decidedTrueAt.settledAt"
+source_module = "SE.StructuralAssurability.Layer30_Core.Settlement"
+status = "proved"
+description = "A claim decided true at an observation is settled there."
+
+[theorem.decidedFalseAt_settledAt]
+id = "decidedFalseAt_settledAt"
+name = "Decided false is settled"
+lean_symbol = "SE.StructuralAssurability.decidedFalseAt.settledAt"
+source_module = "SE.StructuralAssurability.Layer30_Core.Settlement"
+status = "proved"
+description = "A claim decided false at an observation is settled there."
+
+[theorem.settledAt_iff_decided]
+id = "settledAt_iff_decided"
+name = "Settlement as decision"
+lean_symbol = "SE.StructuralAssurability.settledAt_iff_decided"
+source_module = "SE.StructuralAssurability.Layer30_Core.Settlement"
+status = "proved"
+description = "A claim is settled at an observation exactly when it is decided true or decided false there."
+
+[theorem.realizable_iff_decided_or_undetermined]
+id = "realizable_iff_decided_or_undetermined"
+name = "Judgments at realizable observations"
+lean_symbol = "SE.StructuralAssurability.realizable_iff_decided_or_undetermined"
+source_module = "SE.StructuralAssurability.Layer30_Core.Settlement"
+status = "proved"
+description = "An observation is realizable exactly when the claim is decided true, decided false, or undetermined there."
+
+[theorem.not_decidedTrueAt_and_decidedFalseAt]
+id = "not_decidedTrueAt_and_decidedFalseAt"
+name = "Decided true and false exclusive"
+lean_symbol = "SE.StructuralAssurability.not_decidedTrueAt_and_decidedFalseAt"
+source_module = "SE.StructuralAssurability.Layer30_Core.Settlement"
+status = "proved"
+description = "A claim is not both decided true and decided false at one observation."
+
+[theorem.not_decidedTrueAt_and_undeterminedAt]
+id = "not_decidedTrueAt_and_undeterminedAt"
+name = "Decided true and undetermined exclusive"
+lean_symbol = "SE.StructuralAssurability.not_decidedTrueAt_and_undeterminedAt"
+source_module = "SE.StructuralAssurability.Layer30_Core.Settlement"
+status = "proved"
+description = "A claim decided true at an observation is not undetermined there."
+
+[theorem.not_decidedFalseAt_and_undeterminedAt]
+id = "not_decidedFalseAt_and_undeterminedAt"
+name = "Decided false and undetermined exclusive"
+lean_symbol = "SE.StructuralAssurability.not_decidedFalseAt_and_undeterminedAt"
+source_module = "SE.StructuralAssurability.Layer30_Core.Settlement"
+status = "proved"
+description = "A claim decided false at an observation is not undetermined there."
+
+[theorem.ResolutionTransfer_agreeAt_of_abstract]
+id = "ResolutionTransfer_agreeAt_of_abstract"
+name = "Agreement transfer"
+lean_symbol = "SE.StructuralAssurability.ResolutionTransfer.agreeAt_of_abstract"
+source_module = "SE.StructuralAssurability.Layer30_Core.Settlement"
+status = "proved"
+description = "Under a resolution transfer with a factor g, abstract agreement at g o gives concrete agreement at o."
+
+[theorem.ResolutionTransfer_realizable_abstract]
+id = "ResolutionTransfer_realizable_abstract"
+name = "Realizability transfer"
+lean_symbol = "SE.StructuralAssurability.ResolutionTransfer.realizable_abstract"
+source_module = "SE.StructuralAssurability.Layer30_Core.Settlement"
+status = "proved"
+description = "Under a resolution transfer with a factor g, a realizable concrete observation has a realizable abstract image."
+
+[theorem.ResolutionTransfer_settledAt_of_abstract]
+id = "ResolutionTransfer_settledAt_of_abstract"
+name = "Settlement transfer"
+lean_symbol = "SE.StructuralAssurability.ResolutionTransfer.settledAt_of_abstract"
+source_module = "SE.StructuralAssurability.Layer30_Core.Settlement"
+status = "proved"
+description = "Under a resolution transfer, abstract settlement at the image of a realizable concrete observation settles the concrete claim there."
+
+[theorem.cex_settlement_agreement_converse]
+id = "cex_settlement_agreement_converse"
+name = "Agreement transfer converse fails"
+lean_symbol = "SE.StructuralAssurability.cex_settlement_agreement_converse"
+source_module = "SE.StructuralAssurability.Layer30_Core.Settlement"
+status = "proved"
+description = "A resolution transfer in which the concrete claim is settled at an observation while the abstract claim is undetermined at its image."
+
+[theorem.cex_settlement_realizability_converse]
+id = "cex_settlement_realizability_converse"
+name = "Realizability transfer converse fails"
+lean_symbol = "SE.StructuralAssurability.cex_settlement_realizability_converse"
+source_module = "SE.StructuralAssurability.Layer30_Core.Settlement"
+status = "proved"
+description = "A resolution transfer in which an abstract image is realizable while the concrete observation is not."

@@ -7,6 +7,54 @@
   "reference_path": "reference/assurability-theorems.toml",
   "theorem": [
     {
+      "id": "ResolutionFailureWitness_not_agreeAt",
+      "name": "Witness defeats agreement",
+      "lean_symbol": "SE.StructuralAssurability.ResolutionFailureWitness.not_agreeAt",
+      "source_module": "SE.StructuralAssurability.Layer30_Core.Settlement",
+      "status": "proved",
+      "description": "A resolution-failure witness defeats agreement at its own observation."
+    },
+    {
+      "id": "ResolutionTransfer_agreeAt_of_abstract",
+      "name": "Agreement transfer",
+      "lean_symbol": "SE.StructuralAssurability.ResolutionTransfer.agreeAt_of_abstract",
+      "source_module": "SE.StructuralAssurability.Layer30_Core.Settlement",
+      "status": "proved",
+      "description": "Under a resolution transfer with a factor g, abstract agreement at g o gives concrete agreement at o."
+    },
+    {
+      "id": "ResolutionTransfer_realizable_abstract",
+      "name": "Realizability transfer",
+      "lean_symbol": "SE.StructuralAssurability.ResolutionTransfer.realizable_abstract",
+      "source_module": "SE.StructuralAssurability.Layer30_Core.Settlement",
+      "status": "proved",
+      "description": "Under a resolution transfer with a factor g, a realizable concrete observation has a realizable abstract image."
+    },
+    {
+      "id": "ResolutionTransfer_settledAt_of_abstract",
+      "name": "Settlement transfer",
+      "lean_symbol": "SE.StructuralAssurability.ResolutionTransfer.settledAt_of_abstract",
+      "source_module": "SE.StructuralAssurability.Layer30_Core.Settlement",
+      "status": "proved",
+      "description": "Under a resolution transfer, abstract settlement at the image of a realizable concrete observation settles the concrete claim there."
+    },
+    {
+      "id": "agreeAt_iff_no_witness",
+      "name": "Agreement as absence of witnesses",
+      "lean_symbol": "SE.StructuralAssurability.agreeAt_iff_no_witness",
+      "source_module": "SE.StructuralAssurability.Layer30_Core.Settlement",
+      "status": "proved",
+      "description": "Agreement at an observation holds exactly when no resolution-failure witness sits there."
+    },
+    {
+      "id": "agreeAt_of_not_realizable",
+      "name": "Vacuous agreement",
+      "lean_symbol": "SE.StructuralAssurability.agreeAt_of_not_realizable",
+      "source_module": "SE.StructuralAssurability.Layer30_Core.Settlement",
+      "status": "proved",
+      "description": "Agreement holds vacuously at an unrealizable observation."
+    },
+    {
       "id": "assurabilityEquivalent_iff_mutual_dominance",
       "name": "Assurability equivalence from mutual dominance",
       "lean_symbol": "SE.StructuralAssurability.assurabilityEquivalent_iff_mutual_dominance",
@@ -111,6 +159,22 @@
       "description": "The representative incomparability result also holds with the architecture order reversed."
     },
     {
+      "id": "cex_settlement_agreement_converse",
+      "name": "Agreement transfer converse fails",
+      "lean_symbol": "SE.StructuralAssurability.cex_settlement_agreement_converse",
+      "source_module": "SE.StructuralAssurability.Layer30_Core.Settlement",
+      "status": "proved",
+      "description": "A resolution transfer in which the concrete claim is settled at an observation while the abstract claim is undetermined at its image."
+    },
+    {
+      "id": "cex_settlement_realizability_converse",
+      "name": "Realizability transfer converse fails",
+      "lean_symbol": "SE.StructuralAssurability.cex_settlement_realizability_converse",
+      "source_module": "SE.StructuralAssurability.Layer30_Core.Settlement",
+      "status": "proved",
+      "description": "A resolution transfer in which an abstract image is realizable while the concrete observation is not."
+    },
+    {
       "id": "claimMaterialCapabilities_mono",
       "name": "Claim-material capability monotonicity",
       "lean_symbol": "SE.StructuralAssurability.claimMaterialCapabilities_mono",
@@ -125,6 +189,46 @@
       "source_module": "SE.StructuralAssurability.Layer60_Theorems.CapabilityMonotonicity",
       "status": "proved",
       "description": "Claim-material evidence is monotone under evidence-set inclusion."
+    },
+    {
+      "id": "claimResolvedBy_and_not_settledAt_of_forall_not_admissible",
+      "name": "Vacuous resolution",
+      "lean_symbol": "SE.StructuralAssurability.claimResolvedBy_and_not_settledAt_of_forall_not_admissible",
+      "source_module": "SE.StructuralAssurability.Layer30_Core.Settlement",
+      "status": "proved",
+      "description": "With no admissible world, the claim is resolved vacuously and settled at no observation."
+    },
+    {
+      "id": "claimResolvedBy_iff_forall_agreeAt",
+      "name": "Resolution as agreement everywhere",
+      "lean_symbol": "SE.StructuralAssurability.claimResolvedBy_iff_forall_agreeAt",
+      "source_module": "SE.StructuralAssurability.Layer30_Core.Settlement",
+      "status": "proved",
+      "description": "A claim is resolved exactly when agreement holds at every observation, with no realizability hypothesis."
+    },
+    {
+      "id": "claimResolvedBy_iff_forall_realizable_settledAt",
+      "name": "Resolution as settlement at realizable observations",
+      "lean_symbol": "SE.StructuralAssurability.claimResolvedBy_iff_forall_realizable_settledAt",
+      "source_module": "SE.StructuralAssurability.Layer30_Core.Settlement",
+      "status": "proved",
+      "description": "A claim is resolved exactly when it is settled at every realizable observation."
+    },
+    {
+      "id": "claimResolvedBy_iff_forall_settledAt_observe",
+      "name": "Resolution as settlement at every obtainable observation",
+      "lean_symbol": "SE.StructuralAssurability.claimResolvedBy_iff_forall_settledAt_observe",
+      "source_module": "SE.StructuralAssurability.Layer30_Core.Settlement",
+      "status": "proved",
+      "description": "A claim is resolved exactly when it is settled at the observation produced by every admissible world."
+    },
+    {
+      "id": "claim_of_decidedTrueAt_observe",
+      "name": "Decided true at the actual observation",
+      "lean_symbol": "SE.StructuralAssurability.claim_of_decidedTrueAt_observe",
+      "source_module": "SE.StructuralAssurability.Layer30_Core.Settlement",
+      "status": "proved",
+      "description": "A claim decided true at the observation an admissible world produces holds in that world."
     },
     {
       "id": "conservativeExtension_not_equivalent",
@@ -165,6 +269,22 @@
       "source_module": "SE.StructuralAssurability.Layer60_Theorems.CoverageSeparatingConstruction",
       "status": "proved",
       "description": "A satisfied coverage difference relation can witness only the evidence-coverage dimension."
+    },
+    {
+      "id": "decidedFalseAt_settledAt",
+      "name": "Decided false is settled",
+      "lean_symbol": "SE.StructuralAssurability.decidedFalseAt.settledAt",
+      "source_module": "SE.StructuralAssurability.Layer30_Core.Settlement",
+      "status": "proved",
+      "description": "A claim decided false at an observation is settled there."
+    },
+    {
+      "id": "decidedTrueAt_settledAt",
+      "name": "Decided true is settled",
+      "lean_symbol": "SE.StructuralAssurability.decidedTrueAt.settledAt",
+      "source_module": "SE.StructuralAssurability.Layer30_Core.Settlement",
+      "status": "proved",
+      "description": "A claim decided true at an observation is settled there."
     },
     {
       "id": "evidenceCapabilityEquivalent_iff_mutual_le",
@@ -223,6 +343,22 @@
       "description": "Strict evidence-coverage-profile inclusion and independently established assurability non-equivalence imply evidence-coverage relevance."
     },
     {
+      "id": "not_admissible_of_not_realizable_observe",
+      "name": "Unrealizable observation refutes admissibility",
+      "lean_symbol": "SE.StructuralAssurability.not_admissible_of_not_realizable_observe",
+      "source_module": "SE.StructuralAssurability.Layer30_Core.Settlement",
+      "status": "proved",
+      "description": "A world whose own observation is unrealizable is not admissible."
+    },
+    {
+      "id": "not_agreeAt_iff_undeterminedAt",
+      "name": "Disagreement as undetermined",
+      "lean_symbol": "SE.StructuralAssurability.not_agreeAt_iff_undeterminedAt",
+      "source_module": "SE.StructuralAssurability.Layer30_Core.Settlement",
+      "status": "proved",
+      "description": "Agreement fails at an observation exactly when the claim is undetermined there."
+    },
+    {
       "id": "not_claimResolvedBy_of_indistinguishable_disagreement",
       "name": "Resolution failure from indistinguishable disagreement",
       "lean_symbol": "SE.StructuralAssurability.not_claimResolvedBy_of_indistinguishable_disagreement",
@@ -237,6 +373,46 @@
       "source_module": "SE.StructuralAssurability.Layer30_Core.Bounds",
       "status": "proved",
       "description": "A resolution-failure witness establishes that the selected observation model does not resolve the claim."
+    },
+    {
+      "id": "not_claim_of_decidedFalseAt_observe",
+      "name": "Decided false at the actual observation",
+      "lean_symbol": "SE.StructuralAssurability.not_claim_of_decidedFalseAt_observe",
+      "source_module": "SE.StructuralAssurability.Layer30_Core.Settlement",
+      "status": "proved",
+      "description": "A claim decided false at the observation an admissible world produces fails in that world."
+    },
+    {
+      "id": "not_decidedFalseAt_and_undeterminedAt",
+      "name": "Decided false and undetermined exclusive",
+      "lean_symbol": "SE.StructuralAssurability.not_decidedFalseAt_and_undeterminedAt",
+      "source_module": "SE.StructuralAssurability.Layer30_Core.Settlement",
+      "status": "proved",
+      "description": "A claim decided false at an observation is not undetermined there."
+    },
+    {
+      "id": "not_decidedTrueAt_and_decidedFalseAt",
+      "name": "Decided true and false exclusive",
+      "lean_symbol": "SE.StructuralAssurability.not_decidedTrueAt_and_decidedFalseAt",
+      "source_module": "SE.StructuralAssurability.Layer30_Core.Settlement",
+      "status": "proved",
+      "description": "A claim is not both decided true and decided false at one observation."
+    },
+    {
+      "id": "not_decidedTrueAt_and_undeterminedAt",
+      "name": "Decided true and undetermined exclusive",
+      "lean_symbol": "SE.StructuralAssurability.not_decidedTrueAt_and_undeterminedAt",
+      "source_module": "SE.StructuralAssurability.Layer30_Core.Settlement",
+      "status": "proved",
+      "description": "A claim decided true at an observation is not undetermined there."
+    },
+    {
+      "id": "not_settledAt_of_not_realizable",
+      "name": "No settlement without realizability",
+      "lean_symbol": "SE.StructuralAssurability.not_settledAt_of_not_realizable",
+      "source_module": "SE.StructuralAssurability.Layer30_Core.Settlement",
+      "status": "proved",
+      "description": "No claim is settled at an unrealizable observation."
     },
     {
       "id": "observabilityDifference_only_observability",
@@ -271,6 +447,22 @@
       "description": "Expanded resource bounds preserve obtainable evidence when the remaining conditions are fixed."
     },
     {
+      "id": "realizable_iff_decided_or_undetermined",
+      "name": "Judgments at realizable observations",
+      "lean_symbol": "SE.StructuralAssurability.realizable_iff_decided_or_undetermined",
+      "source_module": "SE.StructuralAssurability.Layer30_Core.Settlement",
+      "status": "proved",
+      "description": "An observation is realizable exactly when the claim is decided true, decided false, or undetermined there."
+    },
+    {
+      "id": "realizable_observe",
+      "name": "Obtained observations are realizable",
+      "lean_symbol": "SE.StructuralAssurability.realizable_observe",
+      "source_module": "SE.StructuralAssurability.Layer30_Core.Settlement",
+      "status": "proved",
+      "description": "The observation an admissible world produces is realizable."
+    },
+    {
       "id": "reconstructabilityDifference_only_reconstructability",
       "name": "Reconstructability difference is dimension-locked",
       "lean_symbol": "SE.StructuralAssurability.reconstructabilityDifference_only_reconstructability",
@@ -293,6 +485,14 @@
       "source_module": "SE.StructuralAssurability.Layer60_Theorems.SeparatingConstruction",
       "status": "proved",
       "description": "A separating construction establishes that its candidate structural dimension is assurance-relevant."
+    },
+    {
+      "id": "settledAt_iff_decided",
+      "name": "Settlement as decision",
+      "lean_symbol": "SE.StructuralAssurability.settledAt_iff_decided",
+      "source_module": "SE.StructuralAssurability.Layer30_Core.Settlement",
+      "status": "proved",
+      "description": "A claim is settled at an observation exactly when it is decided true or decided false there."
     },
     {
       "id": "strictlyMoreAssurable_atLeast",
@@ -325,6 +525,14 @@
       "source_module": "SE.StructuralAssurability.Layer60_Theorems.TraceabilitySeparatingConstruction",
       "status": "proved",
       "description": "Strict inclusion of trace targets for a fixed evidence item and independently established assurability non-equivalence imply traceability relevance."
+    },
+    {
+      "id": "undeterminedAt_realizable",
+      "name": "Undetermined observations are realizable",
+      "lean_symbol": "SE.StructuralAssurability.undeterminedAt.realizable",
+      "source_module": "SE.StructuralAssurability.Layer30_Core.Settlement",
+      "status": "proved",
+      "description": "An observation at which the claim is undetermined is realizable."
     }
   ]
 }

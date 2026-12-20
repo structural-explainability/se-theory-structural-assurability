@@ -70,6 +70,7 @@ Refinery support requires se-formal-model-kit-java 0.2.0 or later.
 | [planned_labeling.problem](planned_labeling.problem) | Prospective: two worlds, the claim true in one and false in the other; the plan and access to c2 open. |
 | [scenarios/obtained_labels.toml](scenarios/obtained_labels.toml) | 11 tasks with expected outcomes. |
 | [scenarios/planned_labeling.toml](scenarios/planned_labeling.toml) | 16 tasks with expected outcomes. |
+| [scenarios/assumption_at_observation.toml](scenarios/assumption_at_observation.toml) | 9 tasks on `obtained_labels.problem` with a world-space assumption: an observation incompatible with the declared model, and one the assumption alone decides. |
 
 ## Interpretation
 
@@ -119,7 +120,10 @@ The one mismatch was a solution count, recorded in
 [scenarios/planned_labeling.toml](scenarios/planned_labeling.toml)
 and discussed under Computational evidence;
 two tasks were then added, predicted before their own run, and observed as predicted.
-`check` exits 0 with all 27 tasks passing.
+The later scenario `assumption_at_observation` (7 tasks on its first run) had one mismatch,
+recorded in its scenario file and below; two tasks were then added, predicted before their own run,
+and observed as predicted.
+`check` exits 0 with all 36 tasks passing.
 
 **Theoretical finding.**
 The answer to "what can the evaluator establish?" depends on whether it is asked
@@ -136,8 +140,13 @@ before or after the evidence is in, and Lean currently states only the "before" 
   that observation, and the two remaining worlds differ only on c2.
 - So a surface that fails `claimResolvedBy` can still settle the claim on some
   observations. The failure witnesses all sit at other observations.
-  An observation-relative notion ("the claim is settled at observation o") is
-  not defined in the Lean theory; the retrospective question needs it.
+  The observation-relative notion is now defined and proved in Lean
+  (`SE.StructuralAssurability.Layer30_Core.Settlement`): `settledAt` separates
+  agreement (`agreeAt`, vacuous at an observation no admissible world produces)
+  from realizability (`realizable`), and `claimResolvedBy` is settlement at every
+  realizable observation (`claimResolvedBy_iff_forall_realizable_settledAt`).
+  The two readings above are `DeploymentShift.settledAt_bothCorrect_and_not_resolved`
+  and `DeploymentShift.undeterminedAt_mixed`.
 - The separating observation is located by generation, not by propagation:
   every failure witness of the obtainable plan differs on c2, the inaccessible
   case, but propagation leaves c2 `unknown` in both worlds.
@@ -178,6 +187,43 @@ Prospective (`planned_labeling`):
 
 Every Lean example theorem cited above was reproduced.
 
+Assumption at the observation (`assumption_at_observation`, reusing `obtained_labels.problem`):
+
+| Assumption and reading | Result | Lean |
+| ---------------------- | ------ | ---- |
+| `Representative(c1, c0)`; c1 reads correct | `success`: realizable | |
+| `Representative(c1, c0)`; c1 reads incorrect | `unsatisfiable`: no admissible world; the observation is incompatible with the declared model | `DeploymentShift.matched_mixed_unrealizable`, `not_admissible_of_not_realizable_observe` |
+| same, propagation | `inconsistent` (**mismatch**: `consistent` predicted) | |
+| `Representative(c1, c0)`; c1 not read, propagation | `consistent`; c1 stays `unknown` although every admissible completion has c1 correct | |
+| `Representative(c2, c0)`; c1 reads incorrect | holding `success`, failing `unsatisfiable`: decided true under the assumption | `DeploymentShift.strata_mixed_decided_true_actual_may_fail` |
+| same, propagation | `consistent`; claim and c2 stay `unknown` | |
+
+The mismatch: propagation was predicted not to detect the empty fiber, on the reading that
+error predicates are checked only in generation. Refinery reported `inconsistent`,
+because every literal of the error predicate `notRepresentativeConverse` was already true
+(the assumption and both readings). Two tasks added after that run, predicted before their own run,
+show the other half: an error predicate whose body is not yet decided neither reports an
+inconsistency nor refines an unknown value. Recorded, not corrected away.
+
+These are observations of Refinery 0.3.0 on this encoding and these scenarios.
+In them, propagation reported the incompatibility when the observed values alone made an
+error predicate's body true, and generation was what decided the cases that depend on
+unobserved structure. They are not a claim about propagation completeness in general,
+nor a claim that generation is always necessary when unobserved values are involved:
+a different encoding, with propagation rules for the assumption, could decide more.
+
+"No admissible world" means the observation is incompatible with the declared model as a whole:
+the assumption, the problem's fixed facts, and the observation conditions the module encodes
+(a labeled case reveals its correctness exactly). Within this model the assumption is the only
+added restriction; attributing the incompatibility to it in an actual evaluation requires
+justifying the remaining conditions.
+
+Without the assumption, the reading (correct, incorrect) is Undetermined (`obtained_labels`);
+under `Representative(c2, c0)` it is decided true. The generator produces only admissible
+worlds, so it cannot exhibit the world that violates the assumption, produces the same reading,
+and fails the claim. Lean exhibits it (`wSampleMixedFail`): the conclusion rests on the assumption,
+and this observation cannot reveal its failure.
+
 The mismatch: for the denied plan labeling c0 and c1, two failure witnesses were
 predicted by counting and one was reported. The two witnesses differ only by
 exchanging c0 and c1, which play symmetric roles in that plan, and the generator
@@ -190,11 +236,11 @@ Bounded evidence on a three-case population, not proof.
 
 **Consequence.**
 The Refinery models agree with every resolution result of the deployment-shift
-example and add two observations the Lean theory does not state:
-a claim can be settled at an observation by a surface that does not resolve it,
-and a world-space assumption can change which single observation resolves it.
-Whether the theory should state an observation-relative counterpart of
-`claimResolvedBy` is left for review (Open Questions 1 and 2).
+example. They first showed that a claim can be settled at an observation by a
+surface that does not resolve it; Lean now states this
+(`DeploymentShift.settledAt_bothCorrect_and_not_resolved`, Open Questions, item 1).
+That a world-space assumption can change which single observation resolves the claim
+remains an argument, not a Lean theorem.
 
 ## Retrospective and Prospective Readings
 
@@ -245,14 +291,14 @@ makes it unnecessary (`Representative`), whose warrant the theory does not suppl
 
 For review; nothing here changes a Lean definition.
 
-1. **Observation-relative resolution.** `claimResolvedBy` asks that every observation
-   settle the claim. A retrospective evaluator needs a weaker notion: the claim is
-   settled at the observation actually obtained (every admissible world producing it
-   agrees). Should the theory define it, for example as resolution over the world
-   space restricted to worlds producing a given observation? If so, `claimResolvedBy`
-   would be its uniform case, and Refinery's single-world partial model its
-   computational counterpart. Or is the retrospective question deliberately
-   outside Structural Assurability, which compares systems before evidence is in?
+1. **Observation-relative resolution: defined and proved.**
+   `SE.StructuralAssurability.Layer30_Core.Settlement` defines `agreeAt`, `realizable`,
+   `settledAt`, `decidedTrueAt`, `decidedFalseAt`, and `undeterminedAt`, and proves that
+   `claimResolvedBy` is agreement at every observation, settlement at every realizable
+   observation, and settlement at whatever observation an admissible world produces.
+   Agreement is vacuous at an unrealizable observation, and resolution is vacuous over a
+   world space with no admissible world. Refinery's single-world partial model corresponds to
+   one observation's fiber; that correspondence is bounded evidence, not a theorem.
 2. **Locating a failure.** Every failure witness of the denied plan differs on c2.
    Is "the observations on which every failure witness differs" a notion the theory
    needs, for example to say which access an evaluator should request?

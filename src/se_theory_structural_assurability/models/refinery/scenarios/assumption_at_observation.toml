@@ -1,0 +1,97 @@
+schema = "se-refinery-scenario-1"
+id = "structural-assurability-assumption-at-observation"
+question = "Retrospective, with a world-space assumption: at the labels obtained (c0 and c1 labeled, c2 inaccessible), when does the observation refute the assumption (no admissible world produces it), and when does the assumption alone carry the conclusion?"
+lean = [
+  "realizable",
+  "agreeAt",
+  "settledAt",
+  "decidedTrueAt",
+  "agreeAt_of_not_realizable",
+  "not_admissible_of_not_realizable_observe",
+  "SE.StructuralAssurability.DeploymentShift.matched_mixed_unrealizable",
+  "SE.StructuralAssurability.DeploymentShift.strata_mixed_decided_true_actual_may_fail",
+]
+problem = "../obtained_labels.problem"
+limitations = "Closed population of three cases and one partially observed world, reusing obtained_labels.problem. Expectations were derived from the Lean results in Layer30_Core.Settlement and Layer90_Examples.DeploymentSettlement and recorded before the first run; the propagation expectations rest on reading the kit's description of consistency (no error values) and are the least certain. The generator produces only admissible worlds, so the world that violates an assumption while producing the same labels (strata_mixed_decided_true_actual_may_fail) cannot be exhibited here; only the absence of a failing admissible world is observed. Shares the rule module with the other scenarios: evidence about the encoding, not independent evidence for the theorems. Generation results are the generator's report for this population, not proofs."
+
+[[task]]
+label = "evidence"
+kind = "generate"
+expected = "success"
+note = "Guard: the obtained evidence (c0 labeled correct) is realizable with no assumption."
+
+# === Representative(c1, c0): case 1 behaves like case 0 (Lean: matchedSpace) ===
+
+[[task]]
+label = "matched-both-correct"
+kind = "generate"
+requires = "evidence"
+statements = ["Representative(c1, c0).", "correct(w, c1)."]
+expected = "success"
+note = "Prediction: the reading (correct, correct) is realizable under the assumption."
+
+[[task]]
+label = "matched-mixed"
+kind = "generate"
+requires = "evidence"
+statements = ["Representative(c1, c0).", "!correct(w, c1)."]
+expected = "unsatisfiable"
+note = "Prediction (matched_mixed_unrealizable): no admissible world reads (correct, incorrect). The fiber is empty: agreement is vacuous, nothing is settled, and the observation refutes the assumption for the actual world (not_admissible_of_not_realizable_observe). Without the assumption the same reading is realizable (obtained_labels, c1-incorrect-holds). Qualified after review (2026-12-20), prediction text above unchanged: the observation is incompatible with the declared model (the assumption together with the fixed facts and the module's observation conditions); attributing it to the assumption alone requires those conditions."
+
+[[task]]
+label = "matched-mixed-propagate"
+kind = "propagate"
+statements = ["Representative(c1, c0).", "!correct(w, c1)."]
+expected = "inconsistent"
+note = "MISMATCH RECORDED: predicted consistent before the first run, observed inconsistent. The prediction assumed that error predicates are checked only in generation. Every literal of the error predicate notRepresentativeConverse(w, c1, c0) is already true here (the assumption, c0 read correct, c1 read incorrect), and Refinery reports a satisfied error predicate as an inconsistency during propagation. So propagation does detect this empty fiber: the observed labels alone violate the assumption. The next task, added after the first run and predicted before its own run, tests the other half of the explanation. Qualified after review (2026-12-20): an observation of Refinery 0.3.0 on this encoding and scenario, not a general claim about propagation."
+
+[task.values]
+"Holds(w)" = "unknown"
+
+[[task]]
+label = "matched-unread-propagate"
+kind = "propagate"
+statements = ["Representative(c1, c0)."]
+expected = "consistent"
+note = "Added after the first run, predicted before its own run: with c1 not yet read, no error predicate has every literal true, and error predicates are not used to refine unknown values, so correct(w, c1) stays unknown although every admissible completion has c1 correct (c0 is read correct)."
+
+[task.values]
+"correct(w, c1)" = "unknown"
+"Holds(w)" = "unknown"
+
+[[task]]
+label = "matched-unread-forced"
+kind = "generate"
+requires = "evidence"
+statements = ["Representative(c1, c0).", "!correct(w, c1)."]
+expected = "unsatisfiable"
+note = "Added after the first run, predicted before its own run: the same as matched-mixed, read here as the generation side of matched-unread-propagate (every admissible completion has c1 correct)."
+
+# === Representative(c2, c0): case 2 behaves like case 0 (Lean: strataRepresentativeSpace) ===
+
+[[task]]
+label = "strata-mixed-holds"
+kind = "generate"
+requires = "evidence"
+statements = ["Representative(c2, c0).", "!correct(w, c1)."]
+expected = "success"
+note = "Prediction: the reading (correct, incorrect) is realizable under the assumption (c2 correct)."
+
+[[task]]
+label = "strata-mixed-fails"
+kind = "generate"
+requires = "strata-mixed-holds"
+statements = ["Representative(c2, c0).", "!correct(w, c1).", "!Holds(w)."]
+expected = "unsatisfiable"
+note = "Prediction (strata_mixed_decided_true_actual_may_fail): with strata-mixed-holds, the claim is decided true at this reading under the assumption. Without it the reading is Undetermined (obtained_labels, c1-incorrect-holds and c1-incorrect-fails): the assumption alone carries the conclusion."
+
+[[task]]
+label = "strata-mixed-propagate"
+kind = "propagate"
+statements = ["Representative(c2, c0).", "!correct(w, c1)."]
+expected = "consistent"
+note = "Prediction, least certain: as in matched-mixed-propagate, propagation does not apply the assumption, so the claim and c2 stay unknown although generation decides the claim. Decided by search, not by propagation."
+
+[task.values]
+"Holds(w)" = "unknown"
+"correct(w, c2)" = "unknown"

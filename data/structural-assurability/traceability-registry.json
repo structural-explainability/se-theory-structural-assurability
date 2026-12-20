@@ -7,6 +7,24 @@
   "reference_path": "reference/traceability-registry.toml",
   "traceability": [
     {
+      "id": "trace-agree-at-iff-no-witness",
+      "from": "agreeAt_iff_no_witness",
+      "to": [
+        "agreeAt",
+        "ResolutionFailureWitness"
+      ],
+      "relation": "depends_on"
+    },
+    {
+      "id": "trace-agree-at-of-not-realizable",
+      "from": "agreeAt_of_not_realizable",
+      "to": [
+        "agreeAt",
+        "realizable"
+      ],
+      "relation": "depends_on"
+    },
+    {
       "id": "trace-assurability-equivalent-iff-mutual-dominance",
       "from": "assurabilityEquivalent_iff_mutual_dominance",
       "to": [
@@ -58,10 +76,72 @@
       "relation": "depends_on"
     },
     {
+      "id": "trace-cex-settlement-agreement-converse",
+      "from": "cex_settlement_agreement_converse",
+      "to": [
+        "settledAt",
+        "undeterminedAt"
+      ],
+      "relation": "depends_on"
+    },
+    {
+      "id": "trace-cex-settlement-realizability-converse",
+      "from": "cex_settlement_realizability_converse",
+      "to": [
+        "realizable"
+      ],
+      "relation": "depends_on"
+    },
+    {
       "id": "trace-claim-material-capabilities-mono",
       "from": "claimMaterialCapabilities_mono",
       "to": [
         "capabilityMonotone"
+      ],
+      "relation": "depends_on"
+    },
+    {
+      "id": "trace-claim-of-decided-true-at-observe",
+      "from": "claim_of_decidedTrueAt_observe",
+      "to": [
+        "decidedTrueAt"
+      ],
+      "relation": "depends_on"
+    },
+    {
+      "id": "trace-claim-resolved-by-and-not-settled-at-of-forall-not-admissible",
+      "from": "claimResolvedBy_and_not_settledAt_of_forall_not_admissible",
+      "to": [
+        "claimResolvedBy",
+        "settledAt"
+      ],
+      "relation": "depends_on"
+    },
+    {
+      "id": "trace-claim-resolved-by-iff-forall-agree-at",
+      "from": "claimResolvedBy_iff_forall_agreeAt",
+      "to": [
+        "claimResolvedBy",
+        "agreeAt"
+      ],
+      "relation": "depends_on"
+    },
+    {
+      "id": "trace-claim-resolved-by-iff-forall-realizable-settled-at",
+      "from": "claimResolvedBy_iff_forall_realizable_settledAt",
+      "to": [
+        "claimResolvedBy",
+        "settledAt",
+        "realizable"
+      ],
+      "relation": "depends_on"
+    },
+    {
+      "id": "trace-claim-resolved-by-iff-forall-settled-at-observe",
+      "from": "claimResolvedBy_iff_forall_settledAt_observe",
+      "to": [
+        "claimResolvedBy",
+        "settledAt"
       ],
       "relation": "depends_on"
     },
@@ -85,11 +165,54 @@
       "relation": "depends_on"
     },
     {
+      "id": "trace-decided-false-at-settled-at",
+      "from": "decidedFalseAt_settledAt",
+      "to": [
+        "decidedFalseAt",
+        "settledAt"
+      ],
+      "relation": "depends_on"
+    },
+    {
+      "id": "trace-decided-true-at-settled-at",
+      "from": "decidedTrueAt_settledAt",
+      "to": [
+        "decidedTrueAt",
+        "settledAt"
+      ],
+      "relation": "depends_on"
+    },
+    {
       "id": "trace-evidence-capability-equivalent-iff-mutual-le",
       "from": "evidenceCapabilityEquivalent_iff_mutual_le",
       "to": [
         "evidenceCapabilityEquivalent",
         "evidenceCapabilityLe"
+      ],
+      "relation": "depends_on"
+    },
+    {
+      "id": "trace-not-admissible-of-not-realizable-observe",
+      "from": "not_admissible_of_not_realizable_observe",
+      "to": [
+        "realizable"
+      ],
+      "relation": "depends_on"
+    },
+    {
+      "id": "trace-not-agree-at-iff-undetermined-at",
+      "from": "not_agreeAt_iff_undeterminedAt",
+      "to": [
+        "agreeAt",
+        "undeterminedAt"
+      ],
+      "relation": "depends_on"
+    },
+    {
+      "id": "trace-not-claim-of-decided-false-at-observe",
+      "from": "not_claim_of_decidedFalseAt_observe",
+      "to": [
+        "decidedFalseAt"
       ],
       "relation": "depends_on"
     },
@@ -113,6 +236,42 @@
       "relation": "depends_on"
     },
     {
+      "id": "trace-not-decided-false-at-and-undetermined-at",
+      "from": "not_decidedFalseAt_and_undeterminedAt",
+      "to": [
+        "decidedFalseAt",
+        "undeterminedAt"
+      ],
+      "relation": "depends_on"
+    },
+    {
+      "id": "trace-not-decided-true-at-and-decided-false-at",
+      "from": "not_decidedTrueAt_and_decidedFalseAt",
+      "to": [
+        "decidedTrueAt",
+        "decidedFalseAt"
+      ],
+      "relation": "depends_on"
+    },
+    {
+      "id": "trace-not-decided-true-at-and-undetermined-at",
+      "from": "not_decidedTrueAt_and_undeterminedAt",
+      "to": [
+        "decidedTrueAt",
+        "undeterminedAt"
+      ],
+      "relation": "depends_on"
+    },
+    {
+      "id": "trace-not-settled-at-of-not-realizable",
+      "from": "not_settledAt_of_not_realizable",
+      "to": [
+        "settledAt",
+        "realizable"
+      ],
+      "relation": "depends_on"
+    },
+    {
       "id": "trace-obtainable-evidence-mono-of-access-expansion",
       "from": "obtainableEvidence_mono_of_accessExpansion",
       "to": [
@@ -129,6 +288,59 @@
       "relation": "depends_on"
     },
     {
+      "id": "trace-realizable-iff-decided-or-undetermined",
+      "from": "realizable_iff_decided_or_undetermined",
+      "to": [
+        "realizable",
+        "decidedTrueAt",
+        "decidedFalseAt",
+        "undeterminedAt"
+      ],
+      "relation": "depends_on"
+    },
+    {
+      "id": "trace-realizable-observe",
+      "from": "realizable_observe",
+      "to": [
+        "realizable"
+      ],
+      "relation": "depends_on"
+    },
+    {
+      "id": "trace-resolution-failure-witness-not-agree-at",
+      "from": "ResolutionFailureWitness_not_agreeAt",
+      "to": [
+        "ResolutionFailureWitness",
+        "agreeAt"
+      ],
+      "relation": "depends_on"
+    },
+    {
+      "id": "trace-resolution-transfer-agree-at-of-abstract",
+      "from": "ResolutionTransfer_agreeAt_of_abstract",
+      "to": [
+        "agreeAt"
+      ],
+      "relation": "depends_on"
+    },
+    {
+      "id": "trace-resolution-transfer-realizable-abstract",
+      "from": "ResolutionTransfer_realizable_abstract",
+      "to": [
+        "realizable"
+      ],
+      "relation": "depends_on"
+    },
+    {
+      "id": "trace-resolution-transfer-settled-at-of-abstract",
+      "from": "ResolutionTransfer_settledAt_of_abstract",
+      "to": [
+        "settledAt",
+        "realizable"
+      ],
+      "relation": "depends_on"
+    },
+    {
       "id": "trace-separating-construction-establishes-relevance",
       "from": "separatingConstruction_establishes_relevance",
       "to": [
@@ -139,11 +351,30 @@
       "relation": "depends_on"
     },
     {
+      "id": "trace-settled-at-iff-decided",
+      "from": "settledAt_iff_decided",
+      "to": [
+        "settledAt",
+        "decidedTrueAt",
+        "decidedFalseAt"
+      ],
+      "relation": "depends_on"
+    },
+    {
       "id": "trace-strictly-more-assurable-not-equivalent",
       "from": "strictlyMoreAssurable_not_equivalent",
       "to": [
         "strictlyMoreAssurable",
         "assurabilityEquivalent"
+      ],
+      "relation": "depends_on"
+    },
+    {
+      "id": "trace-undetermined-at-realizable",
+      "from": "undeterminedAt_realizable",
+      "to": [
+        "undeterminedAt",
+        "realizable"
       ],
       "relation": "depends_on"
     }
