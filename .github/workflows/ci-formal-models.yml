@@ -1,0 +1,70 @@
+# ============================================================
+# .github/workflows/ci-formal-models.yml (SE-THEORY-REPOS WITH ALLOY MODELS)
+# ============================================================
+# UPDATED: 2026-12-19
+
+name: CI (SE Formal Models)
+
+on:
+  push:
+    branches: [main] # WHY: Run when pushing to main branch.
+  pull_request:
+    branches: [main] # WHY: Run on pull requests targeting main branch.
+  workflow_dispatch: # WHY: Allow manual triggering from Actions tab.
+
+permissions: # WHY: Use least privileges required.
+  contents: read
+
+concurrency:
+  group: ci-formal-models-${{ github.workflow }}-${{ github.ref }}
+  cancel-in-progress: true
+  # WHY: Cancel a running check when new code is pushed to the same branch.
+
+jobs:
+  alloy:
+    name: Check Alloy scenarios
+    runs-on: ubuntu-latest # WHY: Linux environment matches most production deployments.
+    timeout-minutes: 10 # WHY: Prevent hanging jobs. If over time, likely stuck.
+
+    steps:
+      # ============================================================
+      # A) ASSEMBLE: Get code, Java, and the model kit
+      # ============================================================
+
+      - name: A1) Checkout repository code
+        uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7.0.1
+        with:
+          persist-credentials: false
+        # WHY: Required so all subsequent steps can access repo files.
+
+      - name: A2) Set up Java
+        uses: actions/setup-java@d1374f8ac74474200d16ef8ecee22c7ae7a51880 # v6.3.0
+        with:
+          distribution: temurin
+          java-version: "25"
+        # WHY: The kit targets Java 21 or later; use the current LTS.
+
+      - name: A3) Download se-formal-model-kit-java (latest release)
+        run: |
+          curl -fsSL -o se-formal-model-kit-java.jar \
+            https://github.com/structural-explainability/se-formal-model-kit-java/releases/latest/download/se-formal-model-kit-java.jar
+          sha256sum se-formal-model-kit-java.jar
+          java -jar se-formal-model-kit-java.jar version
+        # WHY: Runner and fetch code live in the kit, never in a theory repo. The sha256 and version are logged for reproducibility.
+
+      # ============================================================
+      # B) VERIFY: Check every Alloy scenario
+      # ============================================================
+
+      - name: B1) Check Alloy scenarios
+        run: java -jar se-formal-model-kit-java.jar check --out results/alloy
+        # WHY: Fetches the latest Alloy, logs the Java and Alloy versions, compares each command's outcome with its scenario, and fails on any mismatch.
+
+      - name: B2) Upload Alloy results
+        if: always()
+        uses: actions/upload-artifact@cf430e030ddbb5b0abf93d22962f4752f3646cd9 # v7.0.2
+        with:
+          name: alloy-results
+          path: results/alloy
+          if-no-files-found: warn
+        # WHY: Keep the structured JSON record of each run for review.

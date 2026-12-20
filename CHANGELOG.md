@@ -32,6 +32,9 @@ and this project adheres to **[Semantic Versioning](https://semver.org/spec/v2.0
   - **Consequence:** open questions for review on observation-relative
     resolution, locating a failure, cumulative budgets, and the warrant of
     world-space assumptions; no Lean definition changed.
+- `ci-formal-models.yml`: checks the formal model scenarios (here, Refinery)
+  on push and pull request, with se-formal-model-kit-java's latest release.
+  Copied unchanged from the other SE theory repositories.
 
 ### Changed
 
