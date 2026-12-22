@@ -13,7 +13,7 @@
 # ============================================================
 
 name = "se-theory-structural-assurability"
-version = "0.4.1" # CUSTOM: Sets the current release version
+version = "0.5.0" # CUSTOM: Sets the current release version
 license = "Apache-2.0"
 
 # ============================================================

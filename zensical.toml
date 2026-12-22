@@ -59,21 +59,6 @@ features = [
     "toc.follow", # WHY: Keep table of contents in sync with the current page.
 ]
 
-# ============================================================
-# === Navigation ===
-# ============================================================
-# Zensical automatically creates the website navigation menu from the
-# folders and Markdown files in docs/.
-# No separate menu configuration is needed.
-#
-# For example:
-#   docs/index.md       - Main project documentation
-#   docs/data-card.md   - Dataset description and provenance
-#   docs/methods.md     - Methods and implementation details
-#   docs/results.md     - Results and conclusions
-#
-# Add or organize Markdown files in docs/ to update the website navigation.
-
 [project.plugins.mkdocstrings.handlers.python]
 paths = ["src"] # WHY: Find the package in src/ without installing it.
 
