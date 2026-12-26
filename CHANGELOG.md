@@ -11,6 +11,11 @@ and this project adheres to **[Semantic Versioning](https://semver.org/spec/v2.0
 
 ## [Unreleased]
 
+### Added
+
+- Leanguish pages on the documentation site, one for each Lean file,
+  updated after every push.
+
 ---
 
 ## [0.5.0] - 2026-12-22

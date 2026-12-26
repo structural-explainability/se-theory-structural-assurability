@@ -188,6 +188,8 @@ The documentation is organized into:
 - [**Experiments**](experiments/index.md) - exploratory Python
   experiments testing candidate structural distinctions,
   adversarial assumptions, and claim-resolution limits.
+- [**Leanguish Readings**](https://structural-explainability.github.io/se-theory-structural-assurability/leanguish/) -
+  each Lean file, with definitions and theorem statements read in English.
 
 ## Authority
 
