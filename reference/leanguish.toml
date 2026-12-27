@@ -1,0 +1,51 @@
+# ============================================================
+# reference/leanguish.toml
+# ============================================================
+# Introduction and starting points for the Leanguish pages.
+#
+# WHY: Say what motivates this repository and which names to read first.
+# REQ: Names MUST be full Lean names that the reference tables list.
+# OBS: Descriptions, readings, and dependencies come from their own sources.
+#      Do not repeat them here.
+# OBS: This file is optional, and so is each entry.
+
+schema = "se-leanguish"
+schema_version = "0.1.0"
+
+# === Introduction ===
+
+[overview]
+# Plain text. A blank line starts a new paragraph.
+introduction = """
+The ability to establish a claim about a system depends on the evidence that
+its structure makes obtainable. An installation log may establish that a
+software change occurred without providing sufficient evidence to determine
+whether the change was authorized.
+
+Structural Assurability theory investigates whether an evaluator, operating
+under specified access conditions and resource constraints, can obtain
+evidence sufficient to distinguish outcomes relevant to a claim. It provides
+a formal basis for comparing evidence-producing environments and identifying
+claims that cannot be resolved from the available observations.
+"""
+
+# === Reading Order ===
+
+[reading]
+# A few names to read first, in order.
+start = [
+    "SE.StructuralAssurability.WorldSpace",
+    "SE.StructuralAssurability.ObservationModel",
+    "SE.StructuralAssurability.claimResolvedBy",
+    "SE.StructuralAssurability.ResolutionFailureWitness",
+    "SE.StructuralAssurability.not_claimResolvedBy_of_witness",
+    "SE.StructuralAssurability.claimResolvedBy_iff_forall_realizable_settledAt",
+]
+
+# Other names that deserve emphasis.
+highlight = [
+    "SE.StructuralAssurability.AssurabilityModel",
+    "SE.StructuralAssurability.atLeastAsAssurable",
+    "SE.StructuralAssurability.conservativeExtension_strictlyMoreAssurable",
+    "SE.StructuralAssurability.case3_architectures_incomparable",
+]
