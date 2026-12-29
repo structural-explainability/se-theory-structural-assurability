@@ -9,6 +9,8 @@ public import SE.StructuralAssurability.Layer10_Foundation.Context
 public import SE.StructuralAssurability.Layer20_Semantics.Accessibility
 public import SE.StructuralAssurability.Layer20_Semantics.Materiality
 
+open scoped MathlibMini
+
 namespace SE.StructuralAssurability
 
 universe

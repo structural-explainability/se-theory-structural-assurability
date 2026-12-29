@@ -6,6 +6,7 @@ Authors: Denise M. Case
 module
 public import SE.StructuralAssurability.Layer60_Theorems
 public import SE.StructuralAssurability.Layer90_Examples.Architectures
+open scoped MathlibMini
 namespace SE.StructuralAssurability
 /-- Evidence classes used by the incomparability example. -/
 public inductive Case3Evidence where

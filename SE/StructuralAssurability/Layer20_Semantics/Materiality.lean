@@ -8,6 +8,8 @@ module
 public import SE.StructuralAssurability.Layer10_Foundation.Claim
 public import SE.StructuralAssurability.Layer10_Foundation.Evidence
 
+open scoped MathlibMini
+
 namespace SE.StructuralAssurability
 
 universe uWorld uEvidence

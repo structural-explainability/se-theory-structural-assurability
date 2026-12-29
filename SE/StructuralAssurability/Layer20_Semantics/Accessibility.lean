@@ -9,6 +9,8 @@ public import SE.StructuralAssurability.Layer10_Foundation.Evaluator
 public import SE.StructuralAssurability.Layer10_Foundation.Evidence
 public import SE.StructuralAssurability.Layer20_Semantics.Resources
 
+open scoped MathlibMini
+
 namespace SE.StructuralAssurability
 
 universe

@@ -5,6 +5,7 @@ Authors: Denise M. Case
 -/
 module
 public import SE.StructuralAssurability.Layer50_Properties.CandidateDimension
+open scoped MathlibMini
 namespace SE.StructuralAssurability
 universe uSystem uEvidence
 /--
